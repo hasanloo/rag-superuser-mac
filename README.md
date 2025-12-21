@@ -76,11 +76,24 @@ Bootstrap scripts (run once, then manually curate):
 
 > Note: retrieval eval runner currently fails (expected), because indexing + embeddings are not implemented yet.
 
+### Retrieval indexing implemented (v1)
+We can now build a chunk store and FAISS index and run the retrieval smoke evaluation successfully.
+
+Generated artifacts (not committed):
+- `data/index/chunks.jsonl` (accepted answers only)
+- `data/index/index.faiss` (cosine via normalized vectors + inner product)
+- `data/cache/embeddings.sqlite` (SQLite cache for OpenAI embeddings)
+
+Smoke evaluation:
+- `scripts/eval/run_retrieval_smoke.py` loads `data/eval/retrieval_smoke.json`
+- runs FAISS retrieval
+- reports Recall@5 and MRR@5
+
 ## How to run (so far)
 
 ### Bootstrap eval sets (run once)
 ```bash
-python3 scripts/bootstrap/generate_eval_sets.py \
+python3 -m scripts.bootstrap.generate_eval_sets \
   --posts data/raw/Posts.xml \
   --out_dir data/eval \
   --seed 42
@@ -88,12 +101,39 @@ python3 scripts/bootstrap/generate_eval_sets.py \
 
 ### Bootstrap retrieval smoke test (run once)
 ```bash
-python3 scripts/bootstrap/make_retrieval_smoke.py --max_jaccard 0.35
+python3 -m scripts.bootstrap.make_retrieval_smoke --max_jaccard 0.35
 ```
 
 ### Run retrieval smoke test (will fail until index exists)
 ```bash
-python3 scripts/eval/run_retrieval_smoke.py
+python3 -m scripts.eval.run_retrieval_smoke
+```
+
+## Build index & run retrieval smoke test
+
+### Prerequisites
+- Place `Posts.xml` at `data/raw/Posts.xml` (see dataset section)
+- Set `OPENAI_API_KEY` in your environment
+
+### Install dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### Build chunks (accepted answers only)
+```bash
+python3 -m scripts.index.build_chunks
+```
+
+### Build FAISS index (uses SQLite embedding cache)
+```bash
+export OPENAI_API_KEY="..."
+python3 -m scripts.index.build_faiss_index
+```
+
+### Run retrieval smoke eval (k=5)
+```bash
+python3 -m scripts.eval.run_retrieval_smoke --k 5
 ```
 
 ## System design (v1 contract)
@@ -109,38 +149,14 @@ python3 scripts/eval/run_retrieval_smoke.py
 
 ## TODO (next steps)
 
-### Step 1 — Build chunk store + index artifacts
-- Parse Posts.xml into data/index/chunks.jsonl with schema:
-  - chunk_id, question_id, answer_id, title, tags, is_accepted, answer_score
-  - index_text (title + answer text) for embedding
-  - display_text (answer text) for LLM context
-  - (optional) source_url
-
-### Step 2 — Embeddings + caching
-- Implement OpenAI embeddings (E1) for:
-  - chunk embeddings (offline)
-  - query embeddings (online)
-- Add embedding cache to avoid re-embedding unchanged text.
-- Choose cache backend: JSONL or SQLite (likely SQLite for robustness)
-
-### Step 3 — Build FAISS index
-- data/index/index.faiss containing vectors in the same order as chunks.jsonl
-
-### Step 4 — Make retrieval smoke test pass
-- Tune:
-  - k (fixed at 5 for smoke)
-  - similarity threshold
-- dedupe rules
-- Add detailed failure logging
-
-### Step 5 — Implement disagreement detection + clarification
-- Implement “solution signature” clustering on top-k (cheap heuristic)
-- Add a small clarify evaluation runner
-
-### Step 6 — Generation & faithfulness
-- Prompt contract + citations
-- Post-processing validator
-- Add answer-level eval (faithfulness/abstain correctness)
+1) Add a full retrieval eval runner (runs `data/eval/retrieval.json`, not just smoke)
+2) Add abstain eval runner (out-of-domain + holdout)
+3) Add disagreement detection + clarify behavior:
+   - implement “solution signatures”
+   - ask one clarifying question when needed
+4) Add generation step (answer with citations) + post-processing validation
+5) Add answer-level eval (faithfulness / abstention correctness)
+6) Optional: add incremental indexing and rerankers
 
 ### Notes
 

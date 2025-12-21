@@ -1,1 +1,25 @@
-data/raw/Posts.xml
+# Raw datasets (do not commit)
+data/raw/
+data/raw/**
+
+# Index artifacts (generated)
+data/index/
+data/index/**
+
+# Embedding cache (generated)
+data/cache/
+data/cache/**
+
+# Reports/logs (generated)
+data/reports/
+data/reports/**
+
+# Secrets
+.env
+.env.*
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/

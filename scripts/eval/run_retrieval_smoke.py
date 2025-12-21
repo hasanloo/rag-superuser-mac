@@ -24,15 +24,19 @@ from typing import Dict, List, Tuple
 
 import numpy as np
 import faiss  # type: ignore
+from scripts.embeddings.openai_cache import embed_with_cache
 
-# You will implement / plug in your embedding function in the next step.
-# For now, this is a placeholder interface.
+
 def embed_query_openai(query: str, model: str) -> np.ndarray:
-    """
-    Placeholder to be implemented in the embedding step.
-    Must return shape (dim,) float32 vector.
-    """
-    raise NotImplementedError("Implement embed_query_openai() in the embedding/indexing step.")
+    v = embed_with_cache(
+        texts=[query],
+        model=model,
+        cache_path=Path("data/cache/embeddings.sqlite"),
+    )[0]
+    # normalize for cosine / IndexFlatIP
+    v = v.astype("float32").reshape(1, -1)
+    faiss.normalize_L2(v)
+    return v.reshape(-1)
 
 
 @dataclass
