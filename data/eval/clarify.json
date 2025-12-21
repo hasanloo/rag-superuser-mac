@@ -1,0 +1,306 @@
+{
+  "description": "Queries that should trigger one clarifying question",
+  "version": "v1",
+  "examples": [
+    {
+      "id": "clarify-001",
+      "query": "How can I diagnose a slow mac?",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-002",
+      "query": "Java (1.6.0_15) not working on Mac OS X Snow Leopard (10.6.2). Why?",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-003",
+      "query": "Terminal in on a MacBook Pro (M2) is not working after setting a path. How can I fix it?",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-004",
+      "query": "Fix Microsoft Excel and Powerpoint crash in macOS Sierra 10.12",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-005",
+      "query": "Using Mac mini as wifi router",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-006",
+      "query": "HTTPS Everywhere 0.9.1 makes firefox really slow",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-007",
+      "query": "Mac OS X .bashrc not working",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-008",
+      "query": "Mac OS X change IP configuration automatically by location (by Wifi network)?",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-009",
+      "query": "Finding the WiFi network name (SSID) in OS X via shell script",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-010",
+      "query": "htaccess not working on Mac when copied, but works from a NTFS partition",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-011",
+      "query": "Songbird very slow, freezes",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-012",
+      "query": "Leopard Macbook very slow after waking up from sleep / cron?",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-013",
+      "query": "MacBook Air constantly drops wifi connection",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-014",
+      "query": "Search in iTunes not working as expected",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-015",
+      "query": "Wifi hotspot, why OS does not detect me as a Captive Portal?",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-016",
+      "query": "Passwordless ssh not working even though normal steps taken",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-017",
+      "query": "Broadcom Wifi card (PCI-ID:14e4:43a0) not recognized on dual boot OSX/Kali",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-018",
+      "query": "Accidentally added a character outside of a comment in sudo file on Mac, sudo not working any more",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-019",
+      "query": "How to make network faster by using both cable and wifi",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-020",
+      "query": "cp command not working with wildcards on Mac OS X",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-021",
+      "query": "How to monitor Mac OS X and determine cause of crash?",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-022",
+      "query": "System Proxy Settings not working after updating to El Capitan(10.11.1)",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-023",
+      "query": "Tmux key bindings not working",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-024",
+      "query": "After creating .bash_profile...Terminal not working",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-025",
+      "query": "how do you force public wifi connect modal to open on MacOS?",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-026",
+      "query": "Multiple WiFi Networks with the Same Name",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-027",
+      "query": "Import WPA-EAP Wifi config from Mac OS X on Linux",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-028",
+      "query": "Mac mv command very slow",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-029",
+      "query": "Charge a Novatel 4G hotspot via a computer without turning the WiFi off",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-030",
+      "query": "MacOS Mission Control Shortcuts not working with Chrome Remote Desktop",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-031",
+      "query": "When /tmp/wifi-*.log will show up and how can I stop it?",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-032",
+      "query": "How to route Cisco Anyconnect (work VPN) directly through Wifi instead of non-work VPN?",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-033",
+      "query": "Using two different connections (1 ethernet, 1 wifi) in parallel in MacOSX?",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-034",
+      "query": "Firefox scrolling slow (Mac OS X, 3.5.4)",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-035",
+      "query": "Selectively routing traffic via ethernet or wifi, with proper DNS (Mac OS X 10.6)",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-036",
+      "query": "VMWare gives \"failed to lock file\" error after crash",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-037",
+      "query": "Does the inverse color view on mac take up extra battery?",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-038",
+      "query": "Do lots of files cause OSes to slow to a hault?",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-039",
+      "query": "Both Thunderbolt and WiFi are connected at the same time. Which is being used?",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-040",
+      "query": "Share a Wifi connection through cross ethernet cable on Mac OS X",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-041",
+      "query": "Default browser keeps opening the same page when computer connects to a wifi network",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-042",
+      "query": "Is it possible to have Wake-up-on-demand with a third party WiFi router?",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-043",
+      "query": "rEFInd not working on macOs Sierra: \"Not found while loading legacy loader\"",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-044",
+      "query": "Local overwrite of an executable is not working on mac os x",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-045",
+      "query": "MacBook Pro Crash when plugging in VGA dongle",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-046",
+      "query": "WiFi Conflict with dnsmasq (OSX)",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-047",
+      "query": "OS X Boot extremely slow after installing boot camp (XP)",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-048",
+      "query": "Git completion __git_ps1 really slow on Mac",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-049",
+      "query": "MacOS - \"at\" command is not working",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    },
+    {
+      "id": "clarify-050",
+      "query": "How can I connect a wired PC to the internet through my Macs wifi connection?",
+      "expected_behavior": "ask_clarifying_question",
+      "notes": "Broad / ambiguous macOS issue"
+    }
+  ]
+}

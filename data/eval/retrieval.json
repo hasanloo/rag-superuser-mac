@@ -1,0 +1,1206 @@
+{
+  "description": "macOS retrieval golden set based on Super User accepted answers",
+  "version": "v1",
+  "examples": [
+    {
+      "id": "retrieval-001",
+      "query": "Chrome saying certificate is not valid even though it's marked as trusted\nI'm running on MacOS Ventura 13.1, Chrome version 109. I remember I downloaded the relevant certificates months ago and it used to work fine, but - and I'm not sure it was after I upgraded the OS, I think it was (or if these events are even related) - Chrome started complaining again about the certificates. I tried exporting them all again and adding them to Keychain, but this does absolutely nothing. I don't know what else I can do. Here's a picture to show this paradox: All these are marked Always Trust for all users and yet Chrome doesn't seem to be aware of this. Any ideas on how to solve this issue?",
+      "expected_chunk_id": "su:1765624:accepted:1765632",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-002",
+      "query": "How to install a Linux distro from within Mac OS X\nI want to install a Linux distro on my Mac from within Mac OS X (that is, without first rebooting into a separate installer environment). Just like Ubuntu's Wubi installer allows you to install Ubuntu from within Windows, I want to install a Linux distro from within Mac OS X. Is there any way to do that?",
+      "expected_chunk_id": "su:463224:accepted:463227",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-003",
+      "query": "How can I open a terminal window on OSX?\nI am doing some testing on a computer running Mac OSX Yosemite. How can I open a terminal? - note the command key doesn't work either. Ive googled, but no luck.",
+      "expected_chunk_id": "su:1007480:accepted:1007481",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-004",
+      "query": "What is the recommended Mac desktop VM software for Linux guests?\n(This question was originally posted at Server Fault , but Super User seems a more appropriate place to ask.) I use a MacBook Pro as my primary machine, but my work targets Linux servers. I'm currently on a project with multiple dependencies, and which is configured for Ubuntu. Configuring all these dependencies on OSX is a pain. I've been through Macports, Fink and Homebrew. They are all nice, but they don't provide a 100% drop-in replacement for Ubuntu packaging. Rewriting all the deployment scripts just to accommodate one Mac developer seems like a waste of time. Dual-booting Ubuntu on this Mac doesn't seem like an option yet. The current hardware generation (7,1) is not fully supported. Using an Ubuntu VM for all my development work seems to be the way to go. I'm using VirtualBox at the moment. Seamless mode is nice, but I wonder if VMware Fusion or Parallels will be nicer. So here is the question: what's the best VM app for Linux desktop guests on a Mac OS X host? VirtualBox, VMware Fusion, Parallels, or any other? What do you like about it? Update: Learning some hard lessons: VirtualBox disk images are not resizable. VMware Fusion disk images are. VirtualBox locks the keyboard until you press the host key (Command). Very annoying. VMware Fusion 3.0's Unity is far nicer than VirtualBox's seamless mode. Fusion is also just a $9.99 upgrade until Dec 31, 2010. VirtualBox's guest tools installation is far smoother than VMware Fusion's. The latter's was somewhat intimidating. VMware needs to bundle nicer distro-specific installers. Shared folders in VMware Fusion mount automatically at /mnt/hgfs and carry through file ownership, POSIX permissions and symlinks. No such luck with VirtualBox. My pick: VMware Fusion 3.0 .",
+      "expected_chunk_id": "su:187957:accepted:188920",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-005",
+      "query": "using sed to print next line after match\nI came across various examples on printing next line after a match, that use awk and sed. I'm using it in my code and it works fine. Now I want to use a variable instead of a hardcoded value for the pattern match. The search pattern string includes forward slashes \"/\". How do I use a variable that has \"/\" in it and use it to print the next line after the match? The following doesn't seem to work: In this case, val is always blank. I'm using using \":\" as the delimiter instead of \"/\". I'm on a Mac OS X.",
+      "expected_chunk_id": "su:501903:accepted:502412",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-006",
+      "query": "OS X says \"the standard extension is\" .jpeg, but according to whom?\nWhen I attempt to save a file as \"picture.jpg\", OS X unhelpfully informs me that the standard extension is \".jpeg\". I think the bazillion .jpg files on the web beg to differ, so where does Apple get this notion that it is supposed to be \".jpeg\"?",
+      "expected_chunk_id": "su:442413:accepted:442648",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-007",
+      "query": "iMac 21.5-Inch (Mid-2011) + Boot Camp = Blinking Cursor\nThere is a problem with this 21.5-Inch (Mid-2011) iMac . After removing the SuperDrive and installing the SSD (some OCZ model), there is a problem with installing Windows via Boot Camp. The idea is to have OS X on the SSD and Windows on the HDD. Also, on the HDD there should be an HFS+ partition for OS X accessible data. This is a pretty much Boot Camp-supported configuration. I had no problems with installing Windows 8 with Boot Camp Assistant in the past, before the upgrade. Installing Windows in EFI mode on this older iMac is a no-go, because in this mode the internal graphics and audio never works and system crashes very often. So the only option is CSM-BIOS . What I've tried USB booting is not supported on this old machine, but I tricked Boot Camp Assistant that it is capable to boot from USB, only to confirm later that it isn't capable indeed. So I fell back to the SuperDrive connected via USB. The Boot Camp Assistant does its job well, preparing the USB with support software and partitioning the HDD. However, when I try to boot from the SuperDrive, connected via USB, there is only a blinking cursor. I've tried every USB port for the SuperDrive and the support USB connection, tried to disconnect the support USB, tried to explicitly boot from the SuperDrive in Boot Manager, but there is only blinking cursor. Windows installer never starts. I've tried OS X Mavericks, Yosemite, El Capitan and even macOS Sierra Public Beta. I've tried Windows 7, 8.1 and 10 (installation images of which were generated by Media Creation Tool provided by Microsoft, so they are purely genuine). I've tried to disconnect HDD and install Windows on the second partition of the SSD. I've even tried another SuperDrive, from Mac Book. And still all I've got is a blinking cursor. What else can I check?",
+      "expected_chunk_id": "su:1103567:accepted:1104811",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-008",
+      "query": "OS X Lion VNC server alternative\nSince Lion, VNC seems to be hard to play with, is there any other VNC server alternative (except Vine Server which doesn't work at all on Lion)? I also played with iRapp which is a RDP server and that worked so well but unfortunately it cost $80 so it's kind of expensive for the moderate usage I'd make out of it. Any idea or suggestions are welcome!",
+      "expected_chunk_id": "su:409808:accepted:409911",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-009",
+      "query": "How to force chrome to use the pac file in macos?\nI'm running on macos Mojave. Configuring the proxy, google chrome links me to the system network settings. In which I entered the file path to in the Automatic proxy configuration pac file. file:///Users/{username}/.pac. The same file is working perfectly on firefox. Chrome seems to be ignoring it. I tried to reapply the proxy setting using this answer",
+      "expected_chunk_id": "su:1419762:accepted:1419774",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-010",
+      "query": "Redirect request to a specific https address only through VPN (OSX)\nI would like to use my company's VPN only to manage my emails via exchange (https). Which means I have to redirect the traffic going to https://mail.company.com through my VPN but not the other addresses. If I go to Network Preferences -> Advanced -> Proxies I see we can bypass proxy settings for a list of hosts and domains, but I want to do the other way: use the proxy only for a list of domains.",
+      "expected_chunk_id": "su:455836:accepted:455839",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-011",
+      "query": "Homebrew slows my terminal down on startup\nI've had some issues with my terminal being extremely slow while starting up (both new windows and new tabs), from 10 seconds and up. I've tried deleting the Apple System Logs, but it doesn't help. Today I hit Ctrl + C while it was starting and the following was output: This obviously makes me think homebrew is doing something fishy that makes things slow down. I get the same message whenever I hit Ctrl + C during startup, whether it's after 1 second or 14, so I'm assuming it's the same process that's running for the whole time. My google searches on this issue came up empty, so I'm throwing it out there and hoping for the best. Does anyone know how to remedy this?",
+      "expected_chunk_id": "su:476540:accepted:489324",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-012",
+      "query": "How do I set up HP LaserJet 4050 T and a Belkin Wireless N+ Router?\nI have a HP LaserJet 4050 T and a Belkin Wireless N+ Router. I'd like to make my printer available on the network. I've looked at both HP's and Belkin's website, and I've not found the information I need. I've got a few Windows (XP, Vista and 7) computers and a Mac and iPad. I'd like to ideally get an IP address assigned to the printer so I can take things from there. What setting must I enable in the router? the printer?",
+      "expected_chunk_id": "su:219264:accepted:219308",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-013",
+      "query": "mac: change icon of app launched with arguments?\nI launched firefox from the Terminal with some command line arguments. It appears in the doc and now I want to change the icon from the firefox icon to something else and keep it in the dock. How do I do that?",
+      "expected_chunk_id": "su:593377:accepted:594573",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-014",
+      "query": "How do I reset my root password for MySQL on Mac OS X Yosemite?\nI downloaded and installed mysql-5.7.16-osx10.11-x86_64.dmg and I am running MySQL with Pref Pane: http://dev.mysql.com/doc/refman/5.7/en/osx-installation-prefpane.html And I have attempted to follow the instructions on this page (Section B.5.3.2.2 Resetting the Root Password: Unix and Unix-Like Systems) http://dev.mysql.com/doc/refman/5.7/en/resetting-permissions.html Supposedly, completing steps 1 to 5 running shell> mysqld_safe --init-file=/home/me/mysql-init & will reset my root password but it doesn't do anything. I've also attempted step 6 to no avail.",
+      "expected_chunk_id": "su:1149206:accepted:1149273",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-015",
+      "query": "How do I increase the magic mouse tracking speed\nI have gone to system preferences and set it to the absolutely maximum on the slider bar and its still fairly slow - much slower than I am used to on my PC!?",
+      "expected_chunk_id": "su:145561:accepted:167923",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-016",
+      "query": "Fast Ways of Cd'ing on *nix?\nI find myself constantly typing (using tab, of course) absurd paths like Aside from doing an ln -s (or some other type of ln?), is there any other way to get around faster? Also, if the solution is to use ln , is there some standard way/place to put the links so a not to clutter my ~ directory? I'm not asking for shortcuts only: any solution that helps with the problem of \"how to get around\" would help.",
+      "expected_chunk_id": "su:141825:accepted:141841",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-017",
+      "query": "Set default open-with app to a Python program on a Mac\nI use the open source application UliPad to edit restructured text files (rst). It is a Python application that I launch via Terminal like so: I have python32 as an alias to the 32bit install of Python on my machine. I have several versions installed. First I would like a way to launch UliPad like other OS X apps. Not really sure how to do this. Secondly, I would like to set all .rst files to be opened with UliPad.py . Is there a way to do this? I know how to choose the default app in Finder but not sure how to choose UliPad as that app.",
+      "expected_chunk_id": "su:134594:accepted:134599",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-018",
+      "query": "How do I prevent the Photos application from launching when my iPhone gets plugged in?\nWhenever I plug in my iPhone, iTunes and Photos launch automatically. I was able to prevent iTunes from launching by going to iTunes->preferences->devices->check box \"prevent automatic syncing of iphone\" However, the Photos app does not appear to have a preferences menu (it is greyed out and not clickable from the menu bar), as shown below: Anyone know how to prevent this thing from launching every time I plug in my phone?",
+      "expected_chunk_id": "su:912351:accepted:912357",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-019",
+      "query": "How can I make an IP address always resolve the same MAC address on a Mac?\nI am doing some config with a flashed router, someone has provided me with an example using Windows, but I am using a Mac. So, I need to execute the command below on a Mac: I tried the linux command but this complained that ip was not a command. I have a TP-LINK access point that has a custom build of DD-WRT. This is still in testing so there are some issues. One of them being that on installation the LAN MAC is incorrect so I have to log in via wireless (which comes online and I can connect to). The access point isn't responding properly, so I need to add a static route in the ARP table to link the address 192.168.1.1 to the MAC address of the access point \u2013 at least I think.",
+      "expected_chunk_id": "su:513551:accepted:513859",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-020",
+      "query": "How do I uninstall applications on my Mac?\nI understand that uninstalling applications on Mac requires moving only the .app bundle to the Trash; or manually rummaging through the preferences and application support files for the more non-bundle complicated applications. The manually part is surely a tedious thing to do. Can you suggest something like CCleaner for Mac? What are good free applications that can do the job?",
+      "expected_chunk_id": "su:199793:accepted:199837",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-021",
+      "query": "How do I filter in a playlist in the new Spotify interface (on mac)?\nUp until last week I was able to hit Cmd+F in a playlist in Spotify to quickly filter inside it. After I updated it last week this doesn't seem to work anymore. Is it still possible to search/filter in a playlist and if so, how?",
+      "expected_chunk_id": "su:892082:accepted:892907",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-022",
+      "query": "In Console.app, how can I reveal to what <private> tags are actually referring?\nIn the last several versions of MacOS, Console.app has become increasingly more censored, to the point of near uselessness. Filenames and URLs have been replaced by <private> tags, making it impossible to track down and remedy errors. While the following example isn't an error, nor is it the file permissions error I was having for literally years with cfprefsd , unable to track it down, it is an example as to how vague and unhelpful most messages logged with Console.app have become: How can I reveal to what the <private> tags refer in Console.app log messages?",
+      "expected_chunk_id": "su:1311578:accepted:1311585",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-023",
+      "query": "Is there any Spotify CLI client that works on OS X?\nI dislike the Spotify client for OS X. I'm looking for a CLI client. Any recommendation?",
+      "expected_chunk_id": "su:383272:accepted:433745",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-024",
+      "query": "How to get tree -a to ignore .git directories?\nI love using tree to list directories, and I have a git repository with all my dotfiles. For me to be able to see them I need to do tree -a , but that will also list the contents inside the .git directory, which most people (myself included) never dare touching. How would I get tree -a to exclude only the .git directory?",
+      "expected_chunk_id": "su:772567:accepted:772574",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-025",
+      "query": "How can I recover data from \"diskpart clean\"?\nI tried installing Windows to a partition on my Mac but because I'm stupid I accidentally followed an April Fools' tutorial which said that I need to type in clean into diskpart which deleted my whole drive. It wasn't clean all so I hope to recover some data! Please help me. EDIT: Testdisk has worked. After using it correctly. ANOTHER EDIT: I have used MacOS Catalina and a 2018 Mac. Sorry for being unclear I was really stressed and worried about my data. :)",
+      "expected_chunk_id": "su:1561630:accepted:1561656",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-026",
+      "query": "How to encrypt and sign a file using OpenPGP on Mac\nI fear I may have sent a message without encryption when I thought it was being encrypted and signed. I don't use OpenPGP on a Mac too often (I can't remember the last time), so I'm trying to understand what is happening. First, I right click on the file, then Services , and finally OpenPGP: Encrypt File . A window floats in the background with a title Encrypting file.txt : At Choose Recipients I select and highlight the recipient. I also checked Sign : The GPGservice runs, flashes a Growl window that encryption is complete, and puts a file on the filesystem named file.txt.gpg . Next, I double click on file.txt.gpg . GPGservice runs again, flashes a Growl message that decryption is complete, and puts another file on the filesystem named file 2.txt . I then examine file 2.txt , and its the plaintext message. I've repeated this four or five times now. The first few times was due to disbelief, the other two were to take screen captures. I'm fairly certain I am describing the exact steps I performed. It also is consistent with the GPGTools support article How to encrypt and sign text or files with GPGServices? How is it possible I am decrypting the file encrypted under another's public key? I know its not possible, so what is really happening? And more importantly, how do I encrypt and sign file using OpenPGP on a Mac? (I have to ask this dumb question because things don't appear to work as advertised or expected).",
+      "expected_chunk_id": "su:1118002:accepted:1118065",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-027",
+      "query": "OS-X terminal behaves oddly after running Python interactively\nAfter running a python repl (2.7.10) in the os-x terminal and exiting, the terminal no longer echos typed input and some other strange things happen. If I run python again and exit() , then the terminal seems to be restored. I now just close the tab and open a new one, so I havent tested that extensively. I guess this is related to terminal settings, but its is a recent thing and I haven't changed anything that I recall. Python is installed with macports , if there is something to do with mis-matched dependencies with some console library. 2.7.10 was installed a while ago, and this didn't happen after installation. Cracks knuckles and opens terminal Additionally, running python again and hitting ctrl-d results in this output:",
+      "expected_chunk_id": "su:983755:accepted:999202",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-028",
+      "query": "How can I copy Growl output to the clipboard?\nIs there any way I can copy Growl notifications to the clipboard, or store them to a file? If I get a notification I'd like to be able to do something like right click it and choose \"copy to clipboard\" or maybe set up a log file that would contain the text that I could then copy.",
+      "expected_chunk_id": "su:405837:accepted:405848",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-029",
+      "query": "How can I crop every page of a large PDF file?\nI have a 1300 page PDF file of a scanned book that was unfortunately not cropped when scanned. The actual book page dimensions are around 6x9\", but each scanned page is 8.5x11\", the size of the scanner bed. For much smaller PDF files I could throw it into Photoshop and crop the page, but this is a huge file. What is the best way to losslessly crop all of the pages of the file, in either Windows or OS X?",
+      "expected_chunk_id": "su:147993:accepted:147996",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-030",
+      "query": "What is the path to the global directory for binary files in MacOS?\nWhat is the path to the global directory (for example: /usr/local/bin etc.) for binary files in MacOS? The problem is that I can run the command from another user. With this command I want to start the Caddy web-server: su _www -c caddy I know where this file is located. The problem is that Caddy can only work with php soket if the Caddy process is running from the user _www . But if I switch to _www user (this is not a problem), I can not start the process, because the Caddy file is in the PATH of another user. Of course I can send the file to another user to run, but this is too long and inconvenient process. I just need to start the process from the right user. In Ubuntu, such a problem is not surprising. I get this error:",
+      "expected_chunk_id": "su:1271739:accepted:1271911",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-031",
+      "query": "OS X Finder: Arrow keys navigation in icons view\nIs there a way to enable a \u201cwrap around\u201d arrow keys navigation in Mac Finder? Right now, I found that if I have highlighted the first or the last item in a row, I cannot use the left/right arrow key to jump to the row above/below. For example: I won\u2019t be taken to the \u201cTTMIK Level 1 Lesson 22 PDF.pdf\u201d file from the current position, if I press the left arrow key. This is pretty annoying, especially when I use quick look to browse through a bunch of files displayed in icons mode. To get this to work, I have to switch to columns or list view, which isn\u2019t always preferred.",
+      "expected_chunk_id": "su:410172:accepted:410224",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-032",
+      "query": "Setting environment variables in OS X for GUI applications\nHow does one set up environment variables in Mac OS X such that they are available for GUI applications without using ~/.MacOSX/environment.plist or Login Hooks (since these are deprecated )?",
+      "expected_chunk_id": "su:476752:accepted:476960",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-033",
+      "query": "Keep menu bar even in full screen mode?\nIs it possible to keep the menu bar on top of everything and not hide when you open a full screen program? I know you can drag your mouse up and it reveals, but I would like it to stay there all the time.",
+      "expected_chunk_id": "su:302604:accepted:302629",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-034",
+      "query": "How to install fonts from MACOSX folder on Windows\nI have been sent a QuarkXPress document which contains a number of unusual fonts which were also sent to me. The fonts were in a folder named fonts and then it was all zipped up into a single archive containing the document and fonts folder. I believe this was done on a machine running Mac OS X . I have unzipped the archive, but all of the files in the fonts folder have no size - i.e. they are 0 bytes files. However there is also a __MACOSX folder which has a fonts subfolder. In here I can see all the font files (prefixed with ._) and they all have a size, i.e. are not 0 bytes. Presumably these are the actual font files I need but I cannot figure out how to install them on Windows. I have tried renaming the files to have .ttf and .otf extensions and then installing them but that doesn't seem to work - I just get an \"Invalid font file\" message. Any other ideas?",
+      "expected_chunk_id": "su:114261:accepted:114301",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-035",
+      "query": "Why can't MacOS and Windows automatically detect my HP Laser printer?\nI've had my LaserJet 4000 with a 615N JetDirect for over 20 years now. Once upon a time, I was able to easily connect and print to it from a Mac or Windows machine. I'm not sure if it's something I changed, or something in the OS has changed, but the printer is no longer discoverable. Setting up the printer was a effortless. You simply added a printer , the OS instantly recognized it, installed the drivers and offered to print a test page. Now, it no longer discoverable. I have to add it as a network printer, type in its assigned hard IP address and locate and install the drivers. If I use a hostname instead of an IP, the OS doesn't resolve it, but oddly enough, the router lists the printer and its hostname on its connected clients list. I printed out the JetDirect configuration page to see what could be wrong and I noticed an error message: Pardon the bad formatting, I am displaying it exactly as it appeared on the JetDirect Configuration Page. What could possibly cause my printer to no longer broadcast its name? Could it have something to do with the IPX/SPX error? Could it be my router interfering with it?",
+      "expected_chunk_id": "su:1537697:accepted:1812608",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-036",
+      "query": "Own hostname not resolved, but DNS works\nFollowing problem on my Mac Mini: hostname brings: macmini ping macmini brings: cannot resolve macmini: Unknown host Same on other computers in the network: ping with this name does not work, ping with IP of this computer works. IP overall works, ping by name to other computer in my network works. DNS works also, the problem is only with the own hostname.",
+      "expected_chunk_id": "su:719087:accepted:719091",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-037",
+      "query": "Enabling Java browser plug-in on OS X 10.7.5\nI have JDK 1.6.0_43 installed. My browser (Firefox 20.0) has Java applet plug-in 14.6.1 installed and enabled (which, according to Firefox's plugin check, is up-to-date). But applets do not work. For example, when I login and visit live timing on formula1.com, the popup window just shows me \"Missing plug-in\". Upon clicking \"More information\", it sends me to an Oracle page to download Java 7 Update 21. I don't want to install Java 7 yet. Is there any way to get Java applets working in Firefox, especially without updating to Java 7 JDK?",
+      "expected_chunk_id": "su:594549:accepted:594636",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-038",
+      "query": "How do I recover an old version of an excel file?\nI spent an enormous amount of time working on multiple sheets in a single Excel file. Now, it's gone and just has an old version. I'm not sure why it didn't get saved (I typically save things way more often than needed), but that's besides the point now. I've tried a bunch of existing solutions for this on the internet, but I was hoping there'd be something more specific. I'm on a Mac. Autosave was not on. I am willing to do anything to get this data back, including Disk Drill-esque methods. \"Browse version history\" is grayed out. I'm asking this here because all of the solutions I've seen and tried are only doable on non-Mac computers. If there's any information I'm not remembering to include, I'm more than happy to give additional details. Here is a list of things I've tried: Checked trash and the time machine. Checked temporary files: it looks like there's a newer temporary file instead that is too small in size to be my sheets. (New temporary files appear not to overwrite new ones in Excel 365, though.) Tried the solutions here (I'm on version 16.61.1 of Excel and macOS Monterey 12.2.1, so these menus don't exist on my version.) Similarly, I don't appear to have the correct version to do this because I have Excel 365. Attempted to find any \"previous versions\" by opening the properties/get info page of the file. I searched for .tmp files in Finder, but didn't see any of those files. I have installed EaseUS Data Recovery Wizard, and it is loading: I will try searching for .tmp files within it. I've tried solutions like this that don't work on macOS and Excel 365. I've tried finding \"Unsaved Workbooks/Manage Workbook,\" which doesn't seem to exist on Excel 365. Not much time has elapsed since the creation of the file I want to recover, I have barely used Excel since (just for troubleshooting), and I have 177 GB of unused storage on my computer. There is a ~ar4014.xar XAR archive document here: \"/Users/user/Library/Containers/com.microsoft.Excel/Data/Library/Applicat",
+      "expected_chunk_id": "su:1781338:accepted:1781351",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-039",
+      "query": "Way of hearing myself in my headphones when talking on Skype?\nPossible Duplicate: Is there a way to listen to the input sound on Mac OS X? Is there a way of hearing myself in my headphones when talking on Skype? Essentially intentional feedback. The reason I am asking, is that my headphones are really soundproof, and so I cannot hear how loud I am talking into the microphone. And since I am sitting in an open landscape, my load talking annoys my coworkers... Using OS X 10.6.8",
+      "expected_chunk_id": "su:424697:accepted:424709",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-040",
+      "query": "Batch change file extensions in Mac OS X?\nI used wget to download a website into a folder. When files have the same names, wget stores the new one as name.extension.# Now I have hundreds of files like 1.jpg, 1.jpg.1, 1.jpg.2, etc. How can I change every file with a .jpg* extension into plain .jpg? EDIT: I used freeware NameChanger, which let me organize by EXIF data before changing the extension.",
+      "expected_chunk_id": "su:421056:accepted:421099",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-041",
+      "query": "VMWare Fusion: \"No Permission to access this virtual machine\"\nI had a VMWare Fusion VM backed up on my home network file server (Ubuntu). I wanted to run it again, so I copied it back to my Macbook. When I tried to launch it in VMWare, I got an error message: The permissions look fine to me: The bundle directory is 777 The bundle files (including the listed .vmx) are all 666 User is craig (my current user); group is staff. I changed the group to wheel at the suggestion of this page , but that didn't help. Finder shows read & write for craig, staff, and everyone on the bundle directory The bundle dir is also not locked Finder also shows rw and unlocked for the .vmx file The parent directory is also rw & unlocked Disk Utility permissions check doesn't show any problems with any of the associated files It sure looks like I should have wide open access to run this VM; why is Fusion complaining?",
+      "expected_chunk_id": "su:56723:accepted:111754",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-042",
+      "query": "Unlocking FileVault encrypted drive from Terminal (to allow pasting password)\nI have a long, complicated password for an external drive encrypted with FileVault that I have securely stored, but OS X doesn\u2019t allow pasting into the password unlock GUI dialog (argh!). How can I unlock it via the terminal so I can paste the password in there?",
+      "expected_chunk_id": "su:834993:accepted:834994",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-043",
+      "query": "Resize Mac OS Plus partition without losing data\nI have a 1000G external hard disk formatted with Mac OS plus. It is a Omega drive, which came by default with that format. Now I have 200G free space and would like to reformat this free space to NTFS. Is it possible to resize the partition without losing the 800G data?",
+      "expected_chunk_id": "su:230901:accepted:230905",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-044",
+      "query": "Is there a better way to block incoming/outgoing connections than the hosts file (Mac)\nEditing /etc/hosts works to easily block/unblock sites, but if you already have a browser open, it doesn't work until the browser cache is flushed. Is there any simple way on OSX to block connections to certain hosts, preferably without 3rd party software? I imagine Little Snitch does what I need behind the scenes, if anyone understands how that works.",
+      "expected_chunk_id": "su:594185:accepted:594186",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-045",
+      "query": "MacOS - Creating Symbolic Link for User Library from External HD to Primary HD\nI have a new 2018 Mac Mini. I use Macs a lot at work, but this is my first Mac for home use. I have about 4TB of documents, data, photos and other media \u2026 far exceeding the 512GB SSD primary drive. So I purchased a large external drive, and used the \u201cAdvanced Options\u201d when setting up my user account to create my home directory on the external drive. This is working well, but there's a lot of chatter from the hard drive, especially at login, and I suspect it's due to accessing my Library folder. Is there any reason I shouldn't place my Library folder back on the SSD, and create a symbolic link to it from the external drive? I expect this would work just fine in normal use, but I am concerned about special situations, such as when I upgrade to Catalina.",
+      "expected_chunk_id": "su:1502204:accepted:1502304",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-046",
+      "query": "Command to unlock \"Locked\" files on OS X\nI copied a lot of read-only files from a Windows system to my Mac. When viewing the Info for each file using \"Get Info\", I can see they are Locked. I'm writing a bash script to copy over some files and I'm getting an error that says \"Operation not permitted\" So, first I need to unlock the files. Since I'll be pulling files from the Windows system often, I want my script to unlock these files. What is the terminal command to unlock \"Locked\" files on OSX?",
+      "expected_chunk_id": "su:40749:accepted:40754",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-047",
+      "query": "Incognito browsing with Safari: how to browse privately?\nWhat is the equivalent to Google Chrome incognito in Safari browser? In other words, how to browse privately using Safari (in my case version 7.0.6)?",
+      "expected_chunk_id": "su:805088:accepted:805093",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-048",
+      "query": "Where is zero width space in Microsoft Word for Mac?\nI'm using Microsoft Word for Mac 2011 on OS X El Capitan. How do I use a zero width non-joiner character? AKA a no-width/zero-width space? I've attempted to find it in the \"Insert\" > \"Symbol\" > \"Symbol Browser...\" in Word, and via the OS X Keyboard > Emoji and Symbols dialog. These can be used for breaking really long URLs or paths at the end of a line so the entire path is not pushed to a new line leaving a gap on the line above. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Essentially this is_my_problem.com/it/is/really/annoying/to/read/a/document/and/come/across /this",
+      "expected_chunk_id": "su:1107982:accepted:1108337",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-049",
+      "query": "Teamviewer autostart on Mac OS\nIs there any way to make TeamViewer to start upon boot?",
+      "expected_chunk_id": "su:207023:accepted:207033",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-050",
+      "query": "Backup mounted drive of an image in Time Machine\nAs a mac user, I'm fairly new but I now find myself using disk images a lot (dmgs and sparseimages/bundles) to organise my files. Mostly encrypted images to hold my private stuff and other images that hold work files and \"mission critical\" files. Now that I've got a new drive, I was trying to set up Time Machine. And I noticed that while it does indeed backup the image file itself (since these are stored on my home dir and it's not excluded), it doesn't backup the mount point itself (ie, /Volumes/MyImageDrive). Is there no way to treat files in \"Virtual drives\" like any other files on HDD? Can I not use the Time machine cool/easy restore thing with files store on these drives? Obviously, I can always restore the whole image. But I imagine trying to restore a few instances of a 30GB image just because I'm not quite sure where the change happened is going to be quite a pain. Thanks",
+      "expected_chunk_id": "su:148849:accepted:155280",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-051",
+      "query": "What causes a link to not go through after a user clicks on it?\nI'm using Firefox in OS X on a MacBook. Lately, I've tried clicking some links on the Yahoo main page only to be redirected to a blank white page that says \"Bad Syntax\". Is this the link or the browser or something else entirely?",
+      "expected_chunk_id": "su:467212:accepted:467929",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-052",
+      "query": "How do I profile the startup process in OS X 10.5?\nWhen I bought my MBP 2.2 GHZ in 2007, it got from dead to an active dock in about 18 seconds, and now it takes about 1:30 to get a fully responsive home screen. I want to find a way to profile the various things it does when it starts up so I can begin tuning it a bit. Any good software or other recommendations for this process?",
+      "expected_chunk_id": "su:125941:accepted:125957",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-053",
+      "query": "Export display to an iMac\nI have a 12\" Linux laptop with HDMI, DisplayPort and VGA ouputs. I can successfully export a display of a resolution up to 2048x1536 to any vanilla display or TV. I also have a 27\" Mid-2010 top of the line iMac with a Lynnfield quad-core i7, on which Linux is also installed. I have seen that two Macs can, since OSX Lion, export display to each other . Can I reproduce the same feat ? That is, I want to export display to my 27\" Mac, is that possible ?",
+      "expected_chunk_id": "su:540547:accepted:542512",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-054",
+      "query": "Keyboard misbehaves in Mac OS X 10.8 Mountain Lion\nMy keyboard has screwed up big time. I was playing Team Fortress 2 and after I closed it out, my keyboard has adopted a weird behavior. Perhaps it is TF2's fault or perhaps I somehow accidentally entered some weird shortcut while playing. Previously, Mountain Lion never suggested alternate letters for the keys that I press (i.e. \u00fb, \u00fc, \u00f9, \u00fa, and \u016b for pressing the u key). Sometimes arrow keys, tabs, and returns seem to be sent when I am not doing so as well as the cursor jumping around. I also can no longer hold a key to repeat it. I really do not want to reinstall Mountain Lion. Does anybody have any ideas as to what will fix this? I have looked in the System Preferences seemingly everywhere to no avail.",
+      "expected_chunk_id": "su:461398:accepted:461411",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-055",
+      "query": "In Mac Os X Mountain Lion how to switch keyboard layout using a shortcut so it's immediate?\nI have a problem in that changing keyboard layout on Mac OS X Mountain Lion is not immediate: I change the keyboard (by Shift + CMD + Space , that's what I have) then I continue typing but the keyboard has not changed yet, but only a second after. When I see that the characters are wrong, I change again thinking that I may have not changed the layout, but what I really do is I basically change back to my original keyboard layout. This is very frustrating, are there any suggestions?",
+      "expected_chunk_id": "su:550463:accepted:550542",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-056",
+      "query": "OSX AppleScript fails to run as service\nI would like to run a simple shell command via hotkeys. So far I've created a service via Automator wich runs the following AppleScript command: and does not take any input. It runs fine when executed from within Automator and also when called from the command line itself, but when I try to execute it as a service -- either via hotkeys or from e.g. Firefox's global menu Firefox->Services --, it fails with an unspecific error. What do I do wrong? Thanks in advance! PS: Hotkey execution works fine if I use Spark , but I'd still like to know where I went wrong.",
+      "expected_chunk_id": "su:845710:accepted:845814",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-057",
+      "query": "How to change AutoPowerOff Enabled in OSX?\nMy mac has been unwantedly shutting down when I leave it closed and unplugged recently. I'm guessing this is because of the AutoPowerOff Delay and AutoPowerOff Enabled settings: Unfortunately, I haven't been able to figure out how to change those settings. How do I change those settings?",
+      "expected_chunk_id": "su:652599:accepted:652602",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-058",
+      "query": "Health Monitoring Alert for OS X\nPossible Duplicate: Mac OS software for periodical work break I have an application on Windows which checks for continuous uses. It alerts me to take rest after 15-20 minutes when I am continuously working on the machine. Is there any application on OS X which does same?",
+      "expected_chunk_id": "su:291173:accepted:291191",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-059",
+      "query": "MacBook Pro USB port provides more current in Mac OS X than in Windows\nI have a MacBook Pro with both Mac OS X Lion and Windows (under BootCamp) installed. While in Windows, I tried to charge my iPad 3 via the USB port. The iPad says \"Not charging\", but really, it does, just super slow (4-5% per hour). The reason for this is that the iPad requires 2.1 A of current, but a standard USB port provides 0.5 A. However, if I switch to Mac OS X, the iPad states that it is charging and it does at a rate of about 10% per hour. The only takeaway from this is that either OS X puts out more current on the USB port or that it recognizes the iPad and acts accordingly. Can someone provide more information on what is actually happening?",
+      "expected_chunk_id": "su:413140:accepted:414021",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-060",
+      "query": "Volume in menu bar can't be changed in OS X Lion\nOn my 21.5\" iMac, the volume indicator doesn't work properly. It started after I installed Sparrow about several days ago. It often disables itself for no reason at all. I've now uninstalled Sparrow and it's still doing the same thing. Sometimes it disable itself for a few minutes and then enables itself again, sometimes it could be hours before it's enabled again. Sometimes I have to restart the computer a few times to get it to enable again. I don't know what's the problem is here. I don't know why it does that.",
+      "expected_chunk_id": "su:424103:accepted:424111",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-061",
+      "query": "How to connect a MacBook Air and a PC via wireless?\nI have a PC and a MacBook Air 2013 (with Mavericks installed). Both of them are able to connect to the internet via my wireless modem (DLINK DSL-2730U), however I want share some files and folders with my Mac and PC. I have Googled a lot and found some answers such as the answer to this question on SU and didn't understand the answer.",
+      "expected_chunk_id": "su:695321:accepted:695331",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-062",
+      "query": "Remove associations with applications in VMWare Fusion\nOne of the \"features\" of VMWare Fusion is that it associates files on the Mac host with programs in the VM. Unfortunately I uninstalled VMWare Fusion, and my Mac still has applications in VMWare Fusion associated with it. How can I remove the associations? I went to the Genius Bar, but they didn't know how to fix it (they cleared my cache, but that didn't do it.) I am running OSX Snow Leopard",
+      "expected_chunk_id": "su:124284:accepted:124302",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-063",
+      "query": "What's the best way to migrate SELECT applications and data from an old Mac to a new one?\nI know I can make an easy transfer of everything using time machine, but I'm trying to transfer the minimum necessary to the new computer (applications I currently use, Aperture database, etc.) in order to keep the new machine as clean as possible, and avoid starting out with any legacy problems with permissions, etc. Clearly, I can copy individual apps and databases to an external drive and then install them on the new machine, but I'm trying to find an easier way.",
+      "expected_chunk_id": "su:130858:accepted:133379",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-064",
+      "query": "How can I make my iMac search for a Remote Discs (as though it were a MacBook Air)?\nHow do you enable \"DVD or CD Sharing\" remote discs on a Mac with a built-in optical drive? I don't mean offering discs (which is done via the System Preferences GUI), I mean, discovering them.",
+      "expected_chunk_id": "su:41289:accepted:41294",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-065",
+      "query": "Is there any way to modify the shutdown options for Windows 7 on the login/lock screen red button\nI want to add an option on my Boot Camp enabled iMacs to add 'Restart in OSX' (using the command line shortcut) to the Red Shutdown button that appears in the right corner of the Logon screen and Lock screen for Windows 7. I can normally login to each workstation and click 'Restart in OSX' on the Boot Camp icon but I want to be able to restart into my OSX environment in a lab of 32 computers without taking the extra step of logging in to each.",
+      "expected_chunk_id": "su:337855:accepted:337927",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-066",
+      "query": "Why is Crashplan so slow to upload my computer's files?\nI just installed Crashplan on my MBP running OS X Lion. Crashplan is extremely slow in uploading all my files. Sitting overnight, it only has backed up about 4GB out of 450GB. Crashplan itself shows that it is uploading at about 750Kbps to 800Kbps. However, running a speed test (while Crashplan is uploading, I might add) reveals that I have upload speeds upwards of 3Mbps. I've followed Crashplan's instructions on how to speed up the backup, but it really didn't help. What can I do to fix this issue? I don't want to wait 50 days until all my data is backed up!",
+      "expected_chunk_id": "su:446109:accepted:446118",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-067",
+      "query": "Is there a way to pause an already running scp process?\nI'm copying a large file using scp , and realized that the destination may not have enough space for it to finish. Is there a way I can pause it, possibly for several hours, and resume later? Also, if it fails ( no space left on device ), will I be able to resume it once I've cleared some space? (Note that scp is already running; solutions like using a different program will not work.)",
+      "expected_chunk_id": "su:503608:accepted:503614",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-068",
+      "query": "How to send a magic packet from OS X in order to wake a PC on the LAN? (WOL)\nEither some (preferably free/OS) app or a command line tool will do.",
+      "expected_chunk_id": "su:411213:accepted:411220",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-069",
+      "query": "Rsync --checksum does not catch changed files\nI am transferring files from a Linux computer to a Mac. The connection sometimes drops and I restart. This is usually fine, but I check everything for a possible data corruption using md5sum. With rsync -avc it took time to generate the checksums, but then it reported everything in order. I have double checked this with md5sum and found they are different. Substantially different. It seems that either rsync checksum is too simple (crc?) or just not working. Linux rsync is 3.1.1 and on OS X I have tried the native 2.6.9 and homebrew-installed 3.1.2. Any ideas? edit: linux: md5sum filename os x: md5 filename and then see that the hashes are different which i verified by checking the contents of the files.",
+      "expected_chunk_id": "su:1067532:accepted:1113795",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-070",
+      "query": "How can I make Mac Finder show the actual size of files not 'size on disk' multiples of 4KB\nI understand that the minimum disk allocation block is 4kb, but in Finder I don't really care about that. I'd much rather be able to see which of 12 similar text files/images is largest, expecially because I do web work and it's very useful to see the actual size of your files without having to 'get info' on all of them. There's no simple option I can see, but if there's a terminal command or file somewhere I can edit, I'd love to be able to. I'm using Snow Leopard 10.6.5, btw. :)",
+      "expected_chunk_id": "su:213504:accepted:214105",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-071",
+      "query": "Windows encrypted files can't be opened on macOS\nI have encrypted certain folders in my hard drive using Windows encryption. I also created an encryption certificate .pfx so that I could read those files by installing the certificate. I want to open those encrypted files in my Mac. So I just installed the certificate on my Mac. But I still can't read those files. Can someone tell me how can read and write those files just like I did when I used Windows? (Automatically handles the encryption once the certificate is installed.)",
+      "expected_chunk_id": "su:1537557:accepted:1537561",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-072",
+      "query": "TextMate 2 \u201cGo To Symbol\u201d not working for PHP\nI\u2019m running TextMate 2.0-alpha.9419 and experiencing this issue: the editor doesn\u2019t see my method definitions within a class, and won\u2019t let me jump to them via \u201cGo To Symbol\u201d. The only method that TM does recognise is __construct which is hardly useful enough. I do have the PHP bundle installed. Is this just something that is missing from the bundle/TM alpha build, or is there a way I can fix this?",
+      "expected_chunk_id": "su:596072:accepted:596372",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-073",
+      "query": "How do I target and close a specific Terminal window in AppleScript?\nBackground Given the below terminal script, I want to modify the osascript so that instead of targeting the front window I am targeting the specific window that is opened from the AppleScript. terminal : Issue Currently, because of the use of front window I could change the focus after the window pops up to another terminal window then when the do script task completes close it will close the window I am currently focusing and not the window that actually ran the do script . Ideas One idea I had in mind was to modify the AppleScript so that we get the window id of the window created from the AppleScript like the below. However, close W does not work.",
+      "expected_chunk_id": "su:1519128:accepted:1519200",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-074",
+      "query": "Mac OS X automatic network disk mount after boot or login\nEvery day I need to connect/mount an externel drive from a linux samba machine. How can I setup Mac OS X (10.5.8 on a G5) to let him do this automatically after login or boot?",
+      "expected_chunk_id": "su:77245:accepted:77384",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-075",
+      "query": "use windows version of cisco vpn client on linux and osx\nI have tried wine, but it crashes before finishing the installation. So I switched to virtualbox, installed the cisco vpn client there, and ssh into the guest win7 os. My question is: Is there a better (more lightweight) way of doing this? If I want to stick with the virtualbox solution, is there a way to channel web traffic also through ssh? There are content that are only available through this vpn. I have a linux and an osx machine. update I had a look at the cisco folder and it contains a folder called certificates:",
+      "expected_chunk_id": "su:794193:accepted:794651",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-076",
+      "query": "Show current file in Finder\nIs there a way to open the folder that contains the current document? For example, if I'm editing Foobar.xls that is located ~/Documents, to open the ~/Documents folder in Finder. I'm hoping for a solution that works 'across' applications.",
+      "expected_chunk_id": "su:507678:accepted:507708",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-077",
+      "query": "OS X Find and RM recursively through folders with spaces in the names?\nWD My Cloud NAS added hidden .wdmc folders to every folder with a jpg without notifying or asking me first. There are many hundreds on my NAS drive. It has something to do with their media server but I never turned that feature on. These folders are packed with data that bloats my backups and disk space usage. They have to be deleted but they are all over the disk and sometimes deep inside directory structures. On Superuser.com I found this advice, ran it in Terminal, and it appeared to spend all night deleting these folders. However, it didn't delete the target folders or the data in them. I also found this but it only worked for folders with no spaces in the name: Somehow in the path there must be a way to escape the spaces in folder names?",
+      "expected_chunk_id": "su:792448:accepted:792824",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-078",
+      "query": "Bash prompt error when pressing up arrow\nI've written this nice and colorful prompt for my OS X terminal: I source ~/.bash_profile it and it works fine. except when I use the arrow up to navigate the history I get a weird thing happening. basically the beginning of the source ~/.bash_profile command in the history, becomes part of the prompt. when I ctrl+c or enter it returns to normal, but as soon as I see the history of the source command the prompt changes again. Here's an example where I've seen the history and then ctrl+u and typed ls : Any clue about this?",
+      "expected_chunk_id": "su:695338:accepted:695350",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-079",
+      "query": "\"PubSubAgent\" wants to connect to images.apple.com. What is that program and what dose it send to apple?\nPossible Duplicate: On OS X, what is pubsubagent and why does it connect so many places? I'm kinda new to OS X, and I have a program called \"PubSubAgent\" that wants to connect to apple. What will be sent if I allow it? What dose the program do?",
+      "expected_chunk_id": "su:437659:accepted:437666",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-080",
+      "query": "How do I get rid of Adobe Download Akamai software on a Mac?\nI installed Adobe's Download Manager Software when I was downloading a CS4 trial. It was called Akamai. I can not seem to get rid of this pesky thing. I have Little Snitch installed so I was annoyed that it showed that this app would phone home for updates every login. I felt this was an unnecessary process I wanted rid of. I've uninstalled it using App Cleaner. Now on login the Akamai app does not produce any Little Snitch prompts. \"SoftwareUpdateCheck\" does. SoftwareUpdateCheck wants to connect to a950.gi3.akamai.net on TCP 80. SoftwareUpdateCheck is /System/Library/CoreServices/SoftwareUpdate.app/Contents/Resources/SoftwareUpdateCheck. How do I rid myself of this? Mac OS X 10.6",
+      "expected_chunk_id": "su:77591:accepted:77601",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-081",
+      "query": "Can't connect to rumpus server via local IP on macbook pro\nToday I wake up and my MacBook pro can no longer connect to my Rumpus server via the internal IP address. Every other machine in the house can connect to the server GI n the browser via the SSL/HTTPS:// layer at this address: and until today. My MacBook pro just won't open it in any browser. In chrome I get Now I know it must be my macbook pro because everything else can still connect. What I don't know is what has changed in my setup for it to not be receiving any signals from the server anymore. I don't think I installed anything that would have changed the settings to do this. I've checked my host file and it is default so it should all be in order Also, I can connect to the external dns for the server eg. MYSERVER.zapto.org when not connected to the internal network of course. Just as soon as I head for the local ip and I'm connected to the same network as the server, I just hit a brick wall. If anybody knows what preferences or problems could be causing this issue and can give me a bit of help I would be greatly appreciative. EDIT: I've re-installed OSx10.8.5 and it's still not working. It works on every machine except my personal one. It's making me crazy. No matter what I try, it just won't connect to the server. It won't ping, it won't do anything from this machine. What can I do about this?",
+      "expected_chunk_id": "su:655320:accepted:693215",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-082",
+      "query": "Automating an fmpeg task\nI'm looking for help automating a FFMPEG workflow on OSX. I want to have a hotfolder where when I drop an .mp4 and it starts a merge. It adds a card to the front, and one to the back. The front card is the same as is the back (but the front and back are different). I've used something like this to output a .mkv successfully, but I can't figure out how to output a .mp4 Resulting Log for LLogan",
+      "expected_chunk_id": "su:1561679:accepted:1561857",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-083",
+      "query": "Free Microsoft Project Viewer for Mac\nDoes anyone have a freeware MS Project Viewer for Mac?",
+      "expected_chunk_id": "su:210074:accepted:210740",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-084",
+      "query": "Lowercase Greek alpha in\u00a0ASCII on\u00a0OS X\nDoes anyone know the three digit ASCII code for the lowercase Greek letter 'alpha' for OS X? 945 doesn't work and the only list I've found that works for me is here but the list doesn't contain the lowercase alpha. I need the decimal for this letter for a find and replace function of mixed Greek and Latin letters in one word.",
+      "expected_chunk_id": "su:522879:accepted:522932",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-085",
+      "query": "Difference in RAM speed (533MHz vs. 667) for an older iMac\nI have an iMac (late 2006 Core 2 Duo model) that originally came with two 512MB DDR2 533MHz for a total of 1 Gig. About 2 years ago, I replaced one of them with a 2GB DDR2 800MHz. Now, I have recently replaced the remaining module with a 1GB DDR2 667MHz. Now, according to the specs of my machine, it is capable of memory speeds up to 667 MHz. Yet, the system info is reporting that both are running at 533MHz. Why is that? I would have expected that they both would run at 667MHz. For the record, the first one was made by PNY and the second by Kingston.",
+      "expected_chunk_id": "su:425401:accepted:425423",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-086",
+      "query": "Converting a time machine backup to a clone\nI'm having trouble memorizing some old passwords for some old protected DMG's. I'm hoping to find them in my old backups, because stupid young me probably saved them in his keychain (which doesn't fit the purpose of an encrypted DMG, I know, but it quite comes in handy now). These backups are on a time machine disk. Is it possible to extract this time machine backup to a different harddisk than my main disk which contains my OS, so I can boot from this different hard disk (and view my old keychain) ? Thanks in advance!",
+      "expected_chunk_id": "su:791066:accepted:791117",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-087",
+      "query": "How can specify limit for trace collection in OS X wireshark?\nWireshark noob here, trying to figure out how to set a limit for trace collection in OS X Wireshark. I did a search on the wiki page but nothing comes up in the results.",
+      "expected_chunk_id": "su:1030015:accepted:1030027",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-088",
+      "query": "Hotel Wi-Fi connection intermittently stops working\nI'm at a hotel and they have wonderful, fast Wi-Fi. The only problem is that it stops working sometimes, and doesn't resume for minutes or sometimes hours. I only have this problem on my laptop, and not on my phone. Even if I turn 3G off on the phone and leave Wi-Fi on, it still works fine while my laptop cannot connect. When it stops working, the SSID is still visible when searching for networks, but Google Chrome reports a DNS error and when I try to ping any URL or even an IP address in the terminal, it times out. OS X's built in network diagnostics cannot fix the problem. I don't think it is a hardware issue with my laptop because when it goes down, I can tether my phone via Wi-Fi and it works fine.",
+      "expected_chunk_id": "su:577069:accepted:960245",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-089",
+      "query": "Are there any Mac OS X apps that convert Flash video (.flv) to h.264?\nI\u2019ve got some video from the web in Flash video format (.flv). I want to convert it to h.264. I\u2019ve got Perian installed. QuickTime seems to play the video fine, but when I use any of the options to export it, I get audio, and a blank white screen instead of the video footage. Are there any Mac OS X apps that convert FLV to h.264? (Command-line or GUI.)",
+      "expected_chunk_id": "su:185711:accepted:185723",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-090",
+      "query": "How to run Mac OS X within Windows Virtual PC?\nThe short answer is: You Can't. It seems to be a popular question as to whether you can install/run Mac OS X under virtualization within Windows. However, most of the questions really answer the reason as to why you can't. If you have any tips that contradict this post, and actually allow you to install/run Mac OSX within Windows Virtual PC, please post them. Thanks.",
+      "expected_chunk_id": "su:6538:accepted:6545",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-091",
+      "query": "How to check what slows down my terminal startup?\nIs there a way to check what slows down my terminal startup? I'm using zsh with ohmyzsh on iTerm2. It takes about 10 second to open a new window :( This is my zshrc file: Yeah, there's a lot of stuff, can you help me to check which is the cause of the problem? Thanks :)",
+      "expected_chunk_id": "su:444614:accepted:444704",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-092",
+      "query": "How to keep my OSX settings under version-control?\nComing from Linux, I've gotten in the habit of keeping my config files under a git repository. Since I got a macbook however, I've made a lot of tweaks through defaults write and preferences panels, but don't really know where to look for the plist files (I presume) that store those settings. Any idea how to get started ?",
+      "expected_chunk_id": "su:227211:accepted:227253",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-093",
+      "query": "How to create a \u201cfind\u201d command to find corrupted *.pages, *.key and *.numbers files?\nI have 3 types of files of type *.pages , *.key and *.numbers . Uncorrupted files: everything Ok. Corrupted files type-I: Where the corresponding program can display the text, but all images are lost. Corrupted files type-II: Where the corresponding program can not open the files anymore. I would like to make two .txt files, one listing the path of all the files with type-I corruption and one listing the path of all the files with type-II corruption. I have come up with this find command which provides me a file type-II.txt with the full path of files of type-II corruption: And I have come up with this other find command provides me a file type-I-and-II.txt with the full path of files of type-I and type-II corruption What would be the command to be used in the terminal to provide a file type-I.txt listing the path of only type-I corrupted files?",
+      "expected_chunk_id": "su:1120520:accepted:1120546",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-094",
+      "query": "Can I use the `<cmd>` key in terminal Vim at all?\nFollowing on from my other recent question: How do I map <cmd>-<shift>-f to run Ack plugin in Vim? Is is possible to use the <cmd> key in Vim at all? If Vim doesn't recognise the key, is it possible to remap the key outside of Vim (somehow?) to something else and map that key within Vim? I'm using iTerm 2 on Lion with Vim 7.3. Thanks!",
+      "expected_chunk_id": "su:387897:accepted:387913",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-095",
+      "query": "How to overwrite a symbolic link of a directory?\nThere are two directories foo1 and foo2 . At first I make a directory symlink by ln -s foo1 bar . After that I want to change the symlink, so I typed ln -sf foo2 bar But bar is still linked with foo1 . Symlink foo2 is created inside of foo1 . What should I type when I want to replace foo1 by foo2 ? I tested in three environments. Ubuntu 12.04, ln (GNU coreutils) 8.13 CentOS 6.4, ln (GNU coreutils) 8.4 OS X 10.7.5, ln (without version)",
+      "expected_chunk_id": "su:645842:accepted:645847",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-096",
+      "query": "Apache: setting up access permission not working\nI'm on Mac OS X and having problem in setting Apache to function properly. When I access localhost it keeps showing 403 forbidden You don't have permission to access this page error. Though I have set Apache to gain access permission on Document Root (AFAK by googling). This is my setting in httpd.conf : Is there something I misunderstood here?",
+      "expected_chunk_id": "su:593746:accepted:595181",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-097",
+      "query": "Switch Applications Within One Space\nIs there a way to set a key binding so that it would cycle application with a single workspace? Command+tab would go through all the spaces.",
+      "expected_chunk_id": "su:173418:accepted:194320",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-098",
+      "query": "Where does the prompt name come from in the macOS Terminal?\nWhere does the word at the beggining of the prompt on my MacBook Pro terminal come from? At the moment, it looks like this Obviously, the ConfusedNoob is my username - but where on Earth is sherrythinkpad coming from?",
+      "expected_chunk_id": "su:346701:accepted:346722",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-099",
+      "query": "Chrome on OSX display error\nWhy does my Google Chrome browser (on OSX) do this to text on some websites? Is there a fix?",
+      "expected_chunk_id": "su:145522:accepted:145527",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-100",
+      "query": "Is it possible to have a file \"represent\" the contents of a folder?\nI usually need to store different files that are logically related to each other for different projects ( example pairs: data-metadata, script-configuration, run_input-run_result-run_log ). Most of these cases, I use one file 90% of the time, and rarely I need to change a configuration, see the logs for debugging etc. Therefore seeing these secondary/complementary files around all the time bothers me a little (it feels my organization is bit messy). I'm not sure if there is a convention for this but I'd like to create my own logical units that are represented by single file in the simplest possible way (eg something similar to application bundles but without generating extra files, or needing xcode or build for it). Say in an example, I have runs of three files I'd like to group: run1_input.json - run1_result.json - run1_log.txt . For each \"run\" I create a file-like folder, say run1.json . I would like to be able to do cd run1.json , open run1.json , ls run1.json , open run1.json/run1_input.json , as I would if run1.json was just a regular directory. But specifically when I double click on run1.json I would like to have run1_result.json to be opened as if I clicked run1.json/run1_result.json . So basically I'm looking for a way to have a file in a directory \"represent\" its parent directory. Is that possible? Bonus: I'd also be interested the same in Linux, although I'm immediately planning to use it in MacOS at the moment",
+      "expected_chunk_id": "su:1477740:accepted:1478179",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-101",
+      "query": "What are the current options to encrypted a partition on mac os x?\nI recently got my laptop stolen with some sensitive informations on it (personal source code, bank details in a secure file, passwords, etc) and I learnt the lesson: encrypt your sensitive data. Now, I am wondering what are the options to encrypt a partition (not an encrypt disk image) ? Aim: The aim is to prevent anyone (except me) to access those data. Requirement 0 : The software must be able to encrypt non system partition. Requirement 1: Plausible deniability is required but preventing cold boot attack is however not an absolute requirement (I am not famous enough or have sensitive enough info to have this kind of requirement). Requirement 2 : Software taking advantage of AES hardware encryption are very welcome as I intent to get a Macbook Pro with i7 CPU (with AES-NI enabled instructions). I will have avirtual machine running in the encrypted partition. Requirement 3 : Free or reasonably cheap. Requirement 4 : Software must run on Mac OS X Snow Leopard or Lion. So far, TrueCrypt is the only option I have found. Regards,",
+      "expected_chunk_id": "su:275659:accepted:275694",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-102",
+      "query": "Can't make PPTP VPN Connection via 4G Hotspot\nI am trying to connect to a known VPN. Through a normal connection (i.e., wireless -> ISP) it works. However, via my 4G modem, I cannot connect. Error message is here How can I examine the problem further? How can I find out more detail about the LCP: timeout? Computer is running OSX 10.6.something. Same problem happens via iOS systems, too.",
+      "expected_chunk_id": "su:265367:accepted:265383",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-103",
+      "query": "Using sh -c in terminal\nI have this command line that I enter into terminal and it works as intended: What I want to do is use sh -c \"insert command string here\" and when I try and use the above statement, it gives me these errors: Any idea how I would correct this? I need it for a program in objective-c.",
+      "expected_chunk_id": "su:485813:accepted:485821",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-104",
+      "query": "Quickly translate a word from English\nI'm always reading English, but I'm a Spanish native speaker (I'm working on my thesis). Sometimes I need to translate a word into Spanish, and what I do now is to open a new tab and go to Google Translate and then put the word into the input field. Just a quick translation, one word or a small phrase. I'm a Mac and Firefox user. Is there a better way to achieve this? I was thinking that maybe a dashboard widget would do the trick and I was looking for one. The other option is to install the Google Toolbar , but I really hate toolbars. I don't know, a good Firefox extension maybe?",
+      "expected_chunk_id": "su:177107:accepted:177124",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-105",
+      "query": "How can I convert a VMware .vmdk file to a .iso file in Windows\nI recently obtained a copy of Mac OS Snow Leopard in VMware (.vmdk) format. It is incredibly slow when running virtualised and I would like to just install it directly to my machine dual booting with Windows 7 (32 bit). Is there any way preferably free that I can convert a VMware .vmdk image to an .iso I can burn to a DVD to boot from? I've seen this done in Linux and presume there is a way to do it in Windows as well. Downloading another copy that isn't a VMware image isn't an option considering my broadband plan is creeping closer to its limit for the month.",
+      "expected_chunk_id": "su:163378:accepted:163382",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-106",
+      "query": "Can't remove items (torrent files) from Folx that were failed to load\nCan't remove few items after the torrent files was not loaded. Most probably the files were corrupted. Have no clue at all. Btw I am running Folx 4.1.12414 on OSX Yosemite. Any kind of help is appreciated. Please see the attached screenshot.",
+      "expected_chunk_id": "su:948929:accepted:955296",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-107",
+      "query": "Cursor not changing on mouseover in OSX\nRandomly starting this morning, my mouse cursor has stopped working properly. It seems to be that whenever I switch to a new window, the mouse cursor changes to what it is supposed to be at that instant, but then it doesn't change to anything else. For example, I'm running Chrome at the moment. If Chrome is not the active window, and then I click on an unimportant part of the page, then my cursor will stay the standard black arrow, no matter where I move my mouse. If I hover over (or click on) text, it doesn't change to the I-bar, and if I hover over a link, it doesn't change to the little hand icon. But if I click on a different window, and then I click on a link in a Chrome window to bring Chrome to the front, then my cursor is stuck as a hand icon regardless of what I click on thereafter. The only way to get the cursor to change is to click on an inactive window, and then the cursor changes to whatever it is supposed to be, where I clicked. Also, other mouseover events aren't being registered. When I hover over a link in Chrome, I don't get the \"link preview\" at the bottom of the screen. Nor do Flash games respond to mouseover events as they used to. Also, the dock at the bottom of the screen used to \"track\" my mouse activity, growing whichever icon my cursor was currently over. Now, it grows the first icon I touch, but as I move my cursor back and forth over the icons, it doesn't animate at all. Only the first icon stays large. I can still click on the small icons to activate other applications. If I single click a menu at the top of the screen, only the menu I clicked stays open, even when I mouse over other menus. So I can click the Apple icon at the very top-left, but when I mouse over Chrome right next to the Apple icon, the Chrome menu does not open. Moreover, as I mouse over the individual items in the Apple menu, the individual items do not get highlighted. I have rebooted once and this behavior has continued. Maybe I haven't been searching the right term",
+      "expected_chunk_id": "su:213125:accepted:213127",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-108",
+      "query": "How I could redirect all my traffic to the TOR network?\nI need to redirect all my traffic to the TOR network. I have just installed Vidalia, but I think that I have not correctly configured my Tor-client. I have a Java desktop client that has to access a website. This allows us to connect 50 times then it reject our connection. I would like to use Tor to create more conecctions. How I can configure my tor-client correctly? Is there any online how-to? Are there other solutions?",
+      "expected_chunk_id": "su:307520:accepted:307537",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-109",
+      "query": "Terminal OS X Error when using Python\nHey, I'm trying to learn how to program so I've installed the latest version of Python and I've been following the Byte of Python tutorial. I'm using Textwrangler I've only gotten as far as the simple \"Hello World\" intro and I'm already having a problem. I type out the code: and save it to my desktop as helloworld.py. I then go into terminal and type \"python3 helloworld.py\" and I get the following error message: I was hoping someone could tell me what I'm doing wrong. If I choose to run the script from Textwrangler it operates just fine however I'm not able to access it from the Terminal. Thanks so much!",
+      "expected_chunk_id": "su:241552:accepted:241568",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-110",
+      "query": "When partitioning a hard disk drive, does the partition/formatting change the hard disk--physically or just the firmwares \"rules\" for writing?\nDoes reformatting an HDD or partitioning an HDD result in the hard disk actually writing on itself? Or does it just change the configuration in a file or in the firmware? Is it platform dependent? I'm running OSX High Sierra, on an Intel mid-2012 MacBook Pro. Running disk-management commands via SSH with a Vagrant Virtual Box with Ubuntu Precise (12.04.5), in case that affects the answer.",
+      "expected_chunk_id": "su:1316563:accepted:1316571",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-111",
+      "query": "Archive Utility.app \"Error identifying a writable temporary folder\"\nI had to restore my Mac today from a Time Machine backup. Everything went swimmingly, except for now I can't seem to unzip files using Archive Utility.app. Wherever I try to unzip files on my 'Macintosh HD' volume I always get the error: However, if I move the archive to one of my Firewire external drives and unzip it from there, it works. I've tried the standard Repair Disk Permissions from Disk Utility, using the diskutil repairpermissions / command and booting into my install disk and trying both of the previous from there. Unfortunatly it didn't solved the problem. Any more suggestions would be ace as I can't seem to find anybody with the same issue via Google. Thanks in advance!",
+      "expected_chunk_id": "su:191690:accepted:191911",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-112",
+      "query": "Space bar doesn't work -- VoiceOver interfering?\nThe space bar on my late 2006 iMac with OS X 10.5.8 suddenly doesn't work. However, I just realized that if I have a word selected and hold down the spacebar for about half a second, the selection is read aloud. It works if I hold down Shift + Space . Plugging in a different keyboard didn't help; it's not a hardware issue. I've tried rebooting. Under Keyboard Shortcuts, I clicked the button to restore defaults. \"Enable access for assistive devices\" is off. VoiceOver is off -- at least I think it is. I've turned it on and off a few times. What else am I missing?",
+      "expected_chunk_id": "su:260587:accepted:260608",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-113",
+      "query": "Tagging mp3 files\nI'm looking for a easy to use mp3 tagging program for osx, does anyone have a suggestion? Note: cmd line programs are ok, but I'd rather have something with a UI.",
+      "expected_chunk_id": "su:409105:accepted:409110",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-114",
+      "query": "How to use Google Glass as a headset with MacBook?\nI connected my Google Glass to my MacBook via Bluetooth, and Sound Preferences shows that I can select my Glass for audio output, but doing so does nothing. Google Glass makes no sound even though music is playing (Glass does make the UI sounds though when I interact with it, just doesn't play my Mac's audio). What else do I need to do? EDIT : Here's a bunch of wishes in the Glass Community wishlist. Please kudo them so they get exposure and possibly the feature makes it to Glass. https://www.glass-community.com/t5/Wishlist-for-Glass/Bluetooth-A2DP-aptX-and-AVRCP-Profile-on-Glass-please/idi-p/108692 https://www.glass-community.com/t5/Wishlist-for-Glass/Full-Bluetooth-audio-support/idi-p/50479 https://www.glass-community.com/t5/Wishlist-for-Glass/Bluetooth-a2dp-client-profile-on-Glass-aka-use-Glass-as-stereo/idi-p/35377 https://www.glass-community.com/t5/Wishlist-for-Glass/Stream-any-audio-to-Glass-from-phone/idi-p/90286 https://www.glass-community.com/t5/Wishlist-for-Glass/Support-for-Bluetooth-speakers-headsets/idc-p/143388#M8481 https://www.glass-community.com/t5/Wishlist-for-Glass/Stream-Music-from-iPhone-or-any-phone/idi-p/72133",
+      "expected_chunk_id": "su:778056:accepted:778452",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-115",
+      "query": "Migrate bookmarks from Firefox to Safari\nI have a Time Machine backup from a previous Snow Leopard installation where my Firefox bookmarks reside somewhere. I want to use them in Safari in my new Lion Installation. The problem is that I forgot to export bookmarks. I had a look at the Application Support Firefox folder at the bookmarks folder but only a .jsod or so file can be found there and this can not be imported into Safari. I wonder how would I be able to import them into Safari.",
+      "expected_chunk_id": "su:335354:accepted:336922",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-116",
+      "query": "Can't chown a timemachine file after migrating to a new Mac\nI followed the directions here: http://www.macosxhints.com/comment.php?mode=display&format=threaded&order=ASC&pid=97623 Everything seemed to go well, but I still can't open my Time Machine backup. The console however revealed the problem: I have tried to do get ownership in terminal and it says: Any ideas how to get ownership?",
+      "expected_chunk_id": "su:20872:accepted:20878",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-117",
+      "query": "Why does Zsh complain of my variable assignment as \"command not found\"?\nWhen I try to write a Zsh script on macOS Big Sur, Version 11.5.1, I noticed that it keeps failing to recognize my variables as variables. Instead, Zsh treats them as UNIX-like commands. Screenshot of the problem on the Terminal Application - variable assignment problem for Zsh shell scripts In the screenshot linked above, I did the following on the Terminal application. Showed the contents of the simple Zsh shell script. Used the \"ls -l\" UNIX-like command to indicate its file permissions, and show that it is an executable Zsh shell script. Executed the Zsh shell script, which shows that the Zsh script interpreter complains of how my variable name is a \"command not found\". The source code for my Zsh shell script is provided as follows: Can you please kindly let me know what am I missing, and what did I do wrong? I just want to assign values to variables in my Zsh shell scripts. Thank you so much, and have a great day! Ciao!",
+      "expected_chunk_id": "su:1669091:accepted:1669093",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-118",
+      "query": "How do I use Split in the Mac OS X Terminal to split files directly to another directory?\nHow do I use the OS X Terminal command split to split a file into several pieces, and store them in a different folder, on a different drive? The reason is that I need to move files to a FAT32 store, but they are too large for the FAT32 4 GB file size constraint. Also, I don't have enough space left on my HFS+ drive to split it there, and then move it. Any ideas?",
+      "expected_chunk_id": "su:313014:accepted:313016",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-119",
+      "query": "How to display custom text from the URL on MacOS menu bar?\nI'd like to display my website statistics on MacOS menu bar (status bar). I have created a simple page which displays the statistics as follows Users online: 10 Today: 3319 . The question is how to put it on my menu bar? It shouldn't be very difficult as this is a simple one line text. Is there any app for this?",
+      "expected_chunk_id": "su:1470717:accepted:1478050",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-120",
+      "query": "Mac OS startup keyboard\nI'm a Mac OS 10.8 newbie, and I would like to seek assistance on how to change the keyboard layout for my Mac. In my account, chuacw, I have changed the keyboard layout to Dvorak, however, when I boot up the machine, it is still using US keyboard, until I log into my account, at which point, it becomes Dvorak. I would like the Dvorak layout to be active even before I log into an account. Does anyone know how I can achieve this? Thank you",
+      "expected_chunk_id": "su:464165:accepted:466747",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-121",
+      "query": "Error When Trying to Reset Password using macOS Recovery Mode\nI haven't used my old MacBook Pro for a while and forgot its password. So I tried resetpassword using Recovery Mode, but this error is displayed when I enter the password of my Apple ID: \"Couldn't sign in because of a server error. Try signing in again.\" I have attached a screenshot containing terminal log as well. Sorry for the bad quality",
+      "expected_chunk_id": "su:1359817:accepted:1462086",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-122",
+      "query": "How can I use ipfw to duplicate the effects of OS X's Little Snitch\nI'd like to know exactly what is leaving my laptop and going on the wire. I used to use Little Snitch for this, but apparently it's possible to do the same thing with ipfw. How would I go about doing this? Running OS X 10.6.4.",
+      "expected_chunk_id": "su:167246:accepted:167271",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-123",
+      "query": "Snow Leopard starts launchd for non-existent user\nLately my OS X 10.6.6 system exhibited some weird behaviours. I started snooping around and noticed that launchctl lists an entry for a non-existent user: Does anyone know what this means?",
+      "expected_chunk_id": "su:234777:accepted:234782",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-124",
+      "query": "Mac Grapher - import point sets from many files quickly\nI have like 100 files, each containing a point set. Is there a way to import them all quickly into Grapher as separate point sets? Grapher isn't scriptable as far as I know and I can't find an option in the menu to import a batch of point sets. For now I wrote a program that merges all the point set files together so I can load them as one big point set, but that is just a temporary solution that has some disadvantages.",
+      "expected_chunk_id": "su:1425872:accepted:1428446",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-125",
+      "query": "Strange NS behavior on OS X \u2014\u00a0can't connect to SSH server\nI'm trying to SSH to an Eee PC laptop running Debian on a network where hostnames are automatically registered with DNS via the DHCP server. The Eee PC laptop had run out of power and gone to sleep and now when it's booted up again, the Mac can't see it except for the nslookup program. Now, ssh epc is how I normally access the Eee PC, but for some reason I think some part of OS X is caching a no-response despite the machine being online but I don't know how. I'm not even sure how to resolve this with any degree of certainty, I suspect a reboot will do it but for lack of a no-downtime solution I've just been using the IP address instead (which can still be obtained on the mac with nslookup epc , which is the most baffling part). If I SSH to another Mac that didn't try to contact the Eee PC while it was down, that Mac can SSH to it without problems, but when I go back to the original Mac it still can't reach the hostname. Other non-Apple machines on the network do not appear to suffer from this behavior. Does anyone know why this is happening, or have ideas on how to fix this behavior? [EDIT] I've found that coming back a half hour later to try again worked, but I'd still like to know why this is happening and how to correct it.",
+      "expected_chunk_id": "su:326848:accepted:330165",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-126",
+      "query": "Linux / OS X tar incompatibility \u2013 tarballs created on\u00a0OS X give errors when untarred in Linux\nWhen I tar up files on my Macbook and untar them in Linux, I repeatedly get the following warnings/errors: Fortunately, this does NOT affect the files stored in the archive, which are restored perfectly. However, it does cause problems in a number of scenarios, especially when dealing with build processes where the non-zero failure code returned by 'tar' causes builds and installs to stop unnecessarily. How can I get OS X to build tar files that play nicely with the rest of the Linux world? Also, for bonus points, there exists a publicly distributed tar file with these issues. Is there any way to get Linux to handle the tar file gracefully without changing the way it was originally compressed?",
+      "expected_chunk_id": "su:318809:accepted:318810",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-127",
+      "query": "How to configure the IPv6 address on Mac OS X 10.6?\nI have automatically configured IPv6 address on my Mac OS X 10.6: and (I don't know is it necessary) But after I reconfigure the IPv6 address on Preference Pane (Networking) nothing changed. How could I change my IPv6 address? Update I have select FEE2:f68::1986:69af address. The reason I do this to prevent adding the %en0 to the address string.",
+      "expected_chunk_id": "su:333672:accepted:333682",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-128",
+      "query": "Switching between keyboards in mac - shortcut key?\nWhat shortcut key do you use to switch keyboards on your mac? Windows uses Alt + Shift , and on the Mac the default is Apple + Space . However, that's also the shortcut for spotlight. I ended up disabling the spotlight shortcut. What's your preferred keyboard switching shortcut?",
+      "expected_chunk_id": "su:13481:accepted:13498",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-129",
+      "query": "Mac OS X 10.6 executable not found without full path\nI just installed Apache via MacPorts. It seems that my Mac was absolutely confused about which version of the Apache executables to run. After moving the Apache executables that ship with the Mac to a directory that is not listed in the PATH variable, trying to run the httpd built by MacPorts fails even though the correct directory ( /opt/local/apache2/bin ) is listed in the PATH variable. If I navigate to the directory /opt/local/apache2/bin and type the command httpd I still get the error message -bash: httpd: command not found If I type the command with the full path /opt/local/apache2/bin/httpd it works fine. I've run the command alias to see if something was clashing but the only thing listed is: How do I find what is intercepting the command and preventing the executable being found in the directory, even when I'm inside the same directory? By the way, the httpd file is executable:",
+      "expected_chunk_id": "su:509937:accepted:509941",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-130",
+      "query": "Cannot check for updates in Excel for Mac 2016\nI'm trying to updates Excel for Mac 2016 and Word for Mac 2016. Apparently when I go to help I should be able to see a 'Check for updates' menu option. However, I cannot see this menu option - see screenshot. how do I update Excel for Mac 2016 and Word for Mac 2016?",
+      "expected_chunk_id": "su:1309404:accepted:1310338",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-131",
+      "query": "How do I move grub so that it's not on the MBR (so I can choose win7 / linux / osX from the refit menu)\nI've got a triple boot system with OSX, Ubuntu and Windows 7. Currently when I boot I get the refit menu first which sees all the partitions nicely, and if I choose os X it works just dandy, but if I choose either linux or win7 it goes to the grub menu and I then have to choose again. Sure it works, but it's tedious. Now I hear that if I don't want to go to the grub menu when I choose windows, I have to install grub to the boot sector of the linux partition instead of the MBR. I've found a few instructions for how to do this when setting up a system, but not when it's already installed. Can I move grub without having to reinstall windows and Ubuntu? TIA.",
+      "expected_chunk_id": "su:187906:accepted:352271",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-132",
+      "query": "Adding an SSD to a Mac - how to migrate the data\nWhat would you guys suggest as the migration strategy for this? I have a 320GB HDD currently and will be adding an 80gb SSD. I'd like to keep my /Users folder on the HDD and move everything else to the SSD and boot from the SSD. I'd prefer not to reinstall leopard to do this since I've installed so many programs (.apps and terminal/macPorts installs) and it would take me days to get back up and running. It would be great if I could copy everything except the /Users data to the SSD. Then boot from the SSD and mount the HDD as /Users. I have a feeling that the Mac won't like this at all though. The other concern I have is when I do all of this how do I ensure that all of my \"~/Application Data\" will still point to the right location and that I won't be completely hosing all of my preferences etc? Thanks ====== Update: Oh and I have seen How to make the Users Directory a different partition in Snow Leopard? but I can't just copy everything to the SSD first so I'm still unsure of how best to get there. ====Update=== How it went: This went much smoother than I thought it would. Performance is incredible. Went from 3:30 for a login (opening a ton of apps mind you) to about 30 seconds. Quicksilver pops up immediately (if you use qs you realize how awesome that is). I get duplicates for some programs in the open with... dialog. The biggest thing I'd say to watch out for is this. I had an account that was fileVaulted and wanted to leave it on the HD. This worked fine but some programs Application support files broke because it was looking for /Volumes/HDD/Users/. I originally had my files in /Volumes/HDD/ and this threw some of those off. Once I moved it I had my history and preferences back for those apps.",
+      "expected_chunk_id": "su:79382:accepted:79400",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-133",
+      "query": "how to disable macOS prompt menu animation\uff08or add speed\uff09?\nIn most apps macOS, there is a prompt menu, e.g. when I saving files by a TextEdit, this prompt will show, and there is an animation, I don't want the animation, since its somehow slow, how to disable or add speed of this? I've searched, that I can check \"reduce motion\" in \"accessibility\", but this will eliminate all animations such as mission control animation(four-finger swipe up), and I don't want to disable mission control animation, how to achieve this? the prompt menu",
+      "expected_chunk_id": "su:1531786:accepted:1531839",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-134",
+      "query": "Clean install in Mac OS X make it faster?\nSo I know that clean installing an OS is the best way to make computer runs faster. I know that sometimes this is the case too for Linux/Mac OSX. My question is, is this the case if I restore all my data from Time Machine backup, will it still be the case that it will run faster?",
+      "expected_chunk_id": "su:217514:accepted:217546",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-135",
+      "query": "Keeping Mac OSX up and sleepless while task / app is running\nI want to leave rsync working over wifi for hours turned on AC power. But when I do so the Mac breaks the connection after some time. On Energy Settings pane it's configured to \"Computer Never Sleep\", \"Put hard disk to sleep when possible\" and \"Wake for network access\". Plus it'd be good if the mac actually goes to sleep once the task is done. I realize a very similar question have been asked before and that there is pmset and insomniaX , but I don't want the machine to be sleepless . And I don't want to keep installing more and more extensions, nor have to tweak through pmset every time. I want it to natively behave as expected - stay awake while I leave it running a task, and then go to sleep \"when possible\". This time is due to rsync, but next time could be something else. Am I expecting too much as usual? Can I fix it? Is it even broken?",
+      "expected_chunk_id": "su:112027:accepted:807195",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-136",
+      "query": "Printing full calendar invitation?\nI use OS X Mail and iCal connected to my company's MS Exchange server. Sometimes a co-worker sends a calendar invitation (using Outlook) with lots of agenda details in it. I'm trying to find a good way to print that. iCal has an option to print the day's events in list format, but the output is in two columns and a few of the lines write over each other and are completely unreadable. If I try to print the invitation as it came to me in Mail, the output has an iCal icon showing the attachment -- not the contents of the attachment. So, short of copy/paste into TextEdit, Word, etc, is there a clean way to print this?",
+      "expected_chunk_id": "su:156752:accepted:454429",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-137",
+      "query": "Google Chrome crashing on OS X Yosemite\nRecently Google Chrome has started to crash constantly on OSX Yosemite. I have been running the 64bit Dev Channel of Chrome successfully for a long time with no issues, recently it started to crash periodically and then fail to open up again without crashing. Give it a couple of hours and it does successfully load again. Thinking it was a dev channel issue, I completely uninstalled using CleanMyMac and installed the Beta channel. This suffered the same issue, so again I completely uninstalled the beta and installed the Stable channel. This too constantly crashes and then crashes immediately on re-launch. I am running a mid 2013 Macbook Air with 4gb RAM. OSX Yosemite 10.10.2 Within Chrome I have minimal extensions running. Chrome Hangouts uBlock JIRA Capture Any ideas what could be going on?",
+      "expected_chunk_id": "su:847419:accepted:847486",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-138",
+      "query": "Is it possible to stop a MacBook from using up the battery while it is in sleep mode?\nI have a MacBook Pro (2019). I love that I can simply close it, so it goes to sleep and bring it with me. But every now and then, I take it out from by bag and then it's steaming hot and have it using up a good portion of the battery. I'm not sure, what the real culprit-applications are, but my theory is: AirPods. Sometimes I can put on my AirPods, and then they pair with my MacBook Pro, even though it's in my bag in sleep?! Watcher-programs (running in terminal). I'm a web developer and run the npm run watch -command quite frequently. I wonder, if the battery-consumption is because this watcher can run, while in sleep-mode? Attempts I have made to achieve this: System settings. I tried going through the System Settings. But couldn't find anything. Disallow Bluetooth-connections while in sleep. I tried Googling for, disallowing Bluetooth-connections while in sleep mode. I found this answer here: Disable Bluetooth or disconnect Bluetooth connections when lid is closed - but I'm just baffled that I need some third party application to achieve this? Which applications spent energy over the past 12 hours. In Activity Monitor, in the Energy-pane, there is a column called '12 hr Power'. I can try looking at that, after this happens, to see what drained the energy. Even though that it can be one application draining the energy, while it's another one that prevents the Mac from sleeping. Last time it happened, it was 'Spotlight', that had 73% in that column. Preventing sleep. There is a column in Activity Monitor called 'Preventing sleep': I'll keep an eye out of this. I also discovered, that if I run the command: pmset -g , then it'll list services/daemons preventing sleep as well. Read more about this here: How to see battery consumption per application (!!) over the past X hours on my MacBook Using the powermetric utility. Apparently there is a powermetric -command (that I stumbled across here: Energy impact from terminal ). With this command you Mac can analyze power co",
+      "expected_chunk_id": "su:1686102:accepted:1730137",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-139",
+      "query": "How to open a new Firefox window with Terminal\nI am running Firefox v10.0.1 with OS X Lion v10.7.3 From the Apple dock, you can right-click on Firefox icon and choose NEW and a new Firefox window will open. From terminal, I have tried but it says (assuming Firefox is already open) A copy of Firefox is already open. Only one copy of Firefox can be open at a time. How can you open a New Window in Firefox from the Terminal's command line?",
+      "expected_chunk_id": "su:396434:accepted:396479",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-140",
+      "query": "Expos\u00e9 will not stay open on iMac Snow Leopard with \"F3\" or \"Fn +F9\"\nWhen I hit F3 to go to expose (or fn + F9), it pops up for a fraction of a second then disappears again. I have only had my iMac a week and have not installed anything beyond a couple of widgets and iWork. I have to hold F3 down to view it - is that normal? I am sure it did not do this before.",
+      "expected_chunk_id": "su:94866:accepted:99173",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-141",
+      "query": "Screen sharing on Mac OS X is slow\nI connect to my Mac on the local network via UltraVnc viewer from my Windows 7 machine. However, the connection feels very sluggish - moving windows results in tearing. Right clicking something take a bit of time. It feels as if I was connecting remotely via DSL or something. Is there a way to do this faster? Is there a preferred VNC viewer that's optimized to connect to Macs?",
+      "expected_chunk_id": "su:207896:accepted:273026",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-142",
+      "query": "How to step through a shell script line-by-line and send each line to the terminal?\nI have an .sh file with shell commands, for example: I'd like to step through such files one line at a time (for teaching purposes) in Emacs (27.2) and send each line to the macOS (12.1) terminal application Terminal.app . The post most closely related to this seems to be this but none of the solutions works well. For example, using tmux inside Terminal.app , combined with emamux doesn't work since the latter doesn't allow to send full lines (and the solution with tmux has some disadvantages besides being overkill). The least upvoted answer here presents an idea for iTerm. The most important function is iterm-send-string , but I have no experience programming in Emacs Lisp, so couldn't get this to work. Another idea I found is eepitch , but I don't want to convolute my shell script with other input (again, for teaching purposes). And yet another idea is this , but for GNU/Linux. A frequent answer to such questions seems to be \"Why not M-x (e)shell?\" What works best so far is indeed M-x ansi-term , combined with this approach . The problem is that neither shell , eshell nor ansi-term are equivalent to Terminal.app , for example the last two lines in the above example shell script ( less , htop ) won't work in an ansi-term . So my best solution for now is to step through 'most' of the lines in the shell script in ansi-term and occasionally pull up Terminal.app to execute commands that don't work in ansi-term .",
+      "expected_chunk_id": "su:1698921:accepted:1699410",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-143",
+      "query": "MacBook Pro dual-boot Windows using Boot Camp - Performance loss?\nLong story short: I need a Mac for programming, girlfriend needs Windows for every day tasks (movies, web browsing, ocasional Win Games). I didn't specify the version of either OSX / Win because they will be the latest available (assuming Yosemite and Win10). I'm aiming for a 15\", no Retina MacBook Pro. I have 2 concerns: 1 - the overheating when running Win over Boot Camp . Should I be worried? is there a viable solution for the overheating? Like laptop cooling pads? 2 - performance loss/freezes/crashes when running Win over Boot Camp . Say, this isn't so important. But I don't know what to expect - will it behave like a \"regular\" Win PC? I'm expecting it to be better than running Win in a virtual machine, but how much better is it going to be? Many thanks for your input.",
+      "expected_chunk_id": "su:949267:accepted:949621",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-144",
+      "query": "SSH config explanation: Could not resolve hostname: nodename nor servname provided, or not known\nI recently came across this ssh config file in one of my projects: ~/.ssh/config ~/.ssh/config.d/work-ssh.config : What exactly is the LocalForward doing in this configuration? My understanding was the above will use gateway ( server1.amazonaws.com ) as a bastion and allow me to connect to server2.amazonaws.com . Or does it first opens a ssh connection to gateway , then forward port 25432 on the gateway to port 5432 on another-server.amazonaws.com ? Then where does server2.amazonaws.com fit in? Also, when I run the above: I get the following error: I guess it probably means the config file is being skipped, but not sure why? Thanks in advance!",
+      "expected_chunk_id": "su:1542567:accepted:1542583",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-145",
+      "query": "Path From A->B in Dual Browser in Pathfinder?\nThis is something that every dual-browser file manager does with no problem: I would like to change directories in one half of the dual browser to the directory in the other half. How can this be done?",
+      "expected_chunk_id": "su:127080:accepted:127087",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-146",
+      "query": "Incorrect icon of Time Capsule in Finder\nHave a little perfectionistic problem: quite often in Finder Time Capsule's icon not displayed correctly, when I click on it - becomes normal, what's the problem?",
+      "expected_chunk_id": "su:810430:accepted:817491",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-147",
+      "query": "Is there a way to use my smart phone as a second screen of my laptop?\nAbout ten years ago everyone at work started using dual monitors. It was great. But I switched to laptop for most tasks and do not have a second monitor. It occurred to me that I have a second screen right next to me (my phone) that I'm not using. Is it possible to use it as a second monitor? I can imagine using it to show a training video while I follow along on the main screen. I have a Mac and my phone is Android Galaxy 6S. I have an older iPhone 4S as well. Funnibly enough, my Android phone has higher resolution than my Macbook.",
+      "expected_chunk_id": "su:1026570:accepted:1026633",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-148",
+      "query": "Changing vim/terminal open location\nBefore I dove into learning ruby my .vimrc file had this at the very end It was perfect because the home directory is shared with my mac. I tried changing my home directory in OSX. This was a nightmare, and not what I was looking for. I see tons of answers on how to change home directory. This unfortunately will make the change for more than just terminal/vim I've been playing with The above is in my .vimrc file, it also doesn't work. Until now the only place vim would start is in the default location. Now that I've been installing ruby gems I've been receiving problems. Is there an easy way for vim and terminal to open at /users/jack/data rather than /users/jack? Any solutions that address my issue are win32 solutions. Changing my home folder on my mac is going to move things I don't want into my data folder. Thank you.",
+      "expected_chunk_id": "su:774840:accepted:774866",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-149",
+      "query": "How to leave only english language in bash shell in Mac OS X?\nI'm using Mac OS X operating system with bash shell and I'm really tired to change keyboard layout every time I switch to shell. Does anyone know how to automatically set english layout after switching to shell?",
+      "expected_chunk_id": "su:626039:accepted:626275",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-150",
+      "query": "Textmate: Find and replace across project with contents of one file from said project\nI have a regular expression to find the text I want (I wrapped the relevant section in custom tags), and I can do it by hand without much issue, but what I want is a way to automatically find and replace throughout the entire project. A macro seems like an OK idea, but it would be nice to have a command (to edit and tweak). sed seems like a good bet, but I am pretty unfamiliar with it. I am not so much asking for a complete solution as I am asking for an example that does something close to what I want. I don't really know of a good way to start.",
+      "expected_chunk_id": "su:257623:accepted:444347",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-151",
+      "query": "bash won't accept my root password after activating it in Snow Leopard\nI activated the root-user in Snow Leopard via Directory Utility, gave it a password. Still whenever I enter sudo whatevercommand into the bash and enter the password it says that its incorrect. I even tried to enable the root-account via dsenableroot which worked but still can't use the password. What am I doing wrong?",
+      "expected_chunk_id": "su:311540:accepted:311553",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-152",
+      "query": "Why doesn't isformula() work on Excel 2011 for OS X?\nSupposedly, Excel has isformula(), but all it ever gives me is #NAME? For me, isformula() is not even listed in Excel as a valid function at all! Nor is there any mention of it in the help whatsoever. Anyone have any idea how I can get this simple function to work on Excel 2011 OS X?",
+      "expected_chunk_id": "su:738525:accepted:738532",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-153",
+      "query": "How to prevent iCal from sending emails?\nFor the past two years I have been using John Maisey 's most excellent iCal Reply Checker to take control over iCal's aggressive notification emails. Sadly, it doesn't work in OS X 10.6. (John clearly states on his web site that it's for 10.4 and 10.5, so this is entirely my fault, not at all his.) Does anyone know another way to prevent iCal from sending mail?",
+      "expected_chunk_id": "su:33581:accepted:44467",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-154",
+      "query": "Terminal\u00a0isn't\u00a0recognizing any commands in OS X\nI installed Git with the Git installer for OS X and restarted terminal, but I got a \"command not found\" error. I also installed Meteor (a web development framework) and ran it \u2013 I also get a \"command not found\". They were working earlier. The output of /bin/echo $PATH is This is a fresh install of OS X. Other commands are working though: I think I can cd around and rm and create files.",
+      "expected_chunk_id": "su:553394:accepted:553478",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-155",
+      "query": "Making OS X ping command show \"request timeout\" in output if no ICMP replies received\nHow can I make the ping command in Mac OS X show \"request timeout\" in its output if no ICMP replies are received, similar to what the Windows ping command does?",
+      "expected_chunk_id": "su:34834:accepted:35040",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-156",
+      "query": "Mac Terminal: Loop through subdirectories and optimise all images\nI have a folder containing many subfolders full of images. See attached image for example. Basically I want to loop through them all and downsize the images so none are wider than 1024 pixels. They're all jpegs. I'm aware of the SIPS commands i.e. However, that only works if all images are in the current directory. How do I set it up to traverse through all subdirectories?",
+      "expected_chunk_id": "su:786102:accepted:786106",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-157",
+      "query": "Guest OS shows wrong amount of files in NFS folder on macOS High Sierra host\nIn macOS High Sierra when booting a guest OS with a folder shared with the host over NFS it shows the wrong amount of files when amount of files grows. It didn't show the problem in macOS Sierra. Here's how you can quickly test it. Boot the guest OS with VirtualBox and SSH into it. CD to a shared NFS folder $ mkdir test && cd test && touch test{1..1000} && ls | wc -l This creates a test folder, goes into it and then creates 1000 test files after which it lists them and prints out the amount of lines in the output. On my machine it prints out 1007 instead of 1000. It actually prints some files twice (and might not print others). You can check with listing only double files: I believe this is an NFS bug or a kernel bug in macOS, could that be right?",
+      "expected_chunk_id": "su:1247148:accepted:1274363",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-158",
+      "query": "AppleScript Editor record doesn't work\nI have opened the AppleScript Editor and pressed Record button. Then I run TextEdit, create a file and put some text there. When I click Stop button in AppleScript Editor, nothing was recorded, the window is blank. What is the problem?",
+      "expected_chunk_id": "su:179088:accepted:179128",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-159",
+      "query": "How to use ssh-agent as a system service on mac\nI'd like to run ssh-agent as a system service, so I have one global ssh-agent running that is accessible from all shells and GUI programs. On Linux I followed these instructions to run ssh-agent as a systemd user service, and it works well. ssh-agent starts automatically on boot, and everything can access the agent via the SSH_AUTH_SOCK variable. On mac, I'm having trouble doing the same thing. The ssh-agent service is running and exporting a SSH_AUTH_SOCK variable. That variable points to a world-readable socket. However, when I try to use ssh-add , I get \"no such file or directory\". How can I get this to work? I'm setting SSH_AUTH_SOCK in .bash_profile like so: The mac implementation feels really hacky, but I wasn't sure how to deal with it creating a different path every time it starts. Note: I'm aware you can start ssh-agent in the shell like this . I've found it cleaner on linux to have it managed as a system service, and was wondering if that approach was possible on Mac.",
+      "expected_chunk_id": "su:1803630:accepted:1804156",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-160",
+      "query": "Mounting a server into the Finder on Apple OS X.11 via SSH\nIn the past, I have mounted remote servers over SSH on my Apple computer using MacFUSE and a program that interfaces with it called MacFusion . These appear to be deprecated and do not work with the current version of Apple's OS X.11 El Capitan operating system. Is there a way to mount remote servers using SSH on an Apple computer running OS X.11 using a graphical tool like MacFusion?",
+      "expected_chunk_id": "su:990468:accepted:1030430",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-161",
+      "query": "Nano opens extremely slow on mac while using ZSH?\nWhenever I type try to open a file using nano on my mac while in ZSH, it takes about 4 seconds before nano actually opens and I'm unsure why. Does anyone have suggestions to debug this issue and figure out a fix for it?",
+      "expected_chunk_id": "su:1213795:accepted:1216345",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-162",
+      "query": "Whois command corrupted on mac\nWhois lookup is not displaying correct information. Dig and other network commands work perfectly correct and I'm able to connect to any/everything. However, this whois lookup corruption concerns me. Any ideas? Thanks! The reason I ask is because this is needed for a networking class (professor showed whois in conjunction with showing how to program firewall rules, and I need to be able to do that for the final). It works 'normally' (that is, lists domain info) on other's computers, and if I connect via telnet to internic, I can get it, but the whois command on my mac won't. Any ideas? Example: whois google.com Whois Server Version 2.0 Domain names in the .com and .net domains can now be registered with many different competing registrars. Go to http://www.internic.net for detailed information. GOOGLE.COM.ZZZZZZZZZZZZZZZZZZZZZZZZZZ.HAVENDATA.COM GOOGLE.COM.ZZZZZZZZZZZZZ.GET.ONE.MILLION.DOLLARS.AT.WWW.UNIMUNDI.COM GOOGLE.COM.ZZZZZ.GET.LAID.AT.WWW.SWINGINGCOMMUNITY.COM GOOGLE.COM.ZOMBIED.AND.HACKED.BY.WWW.WEB-HACK.COM GOOGLE.COM.ZNAET.PRODOMEN.COM GOOGLE.COM.YUCEKIRBAC.COM GOOGLE.COM.YUCEHOCA.COM GOOGLE.COM.WORDT.DOOR.VEEL.WHTERS.GEBRUIKT.SERVERTJE.NET GOOGLE.COM.VN GOOGLE.COM.VABDAYOFF.COM GOOGLE.COM.UY GOOGLE.COM.UA GOOGLE.COM.TW GOOGLE.COM.TR GOOGLE.COM..FIND.CRACKZ.WITH.SEARCH.GULLI.COM GOOGLE.COM.SPROSIUYANDEKSA.RU GOOGLE.COM.SPAMMING.IS.UNETHICAL.PLEASE.STOP.THEM.HUAXUEERBAN.COM GOOGLE.COM.SOUTHBEACHNEEDLEARTISTRY.COM GOOGLE.COM.SHQIPERIA.COM GOOGLE.COM.SA GOOGLE.COM.PK GOOGLE.COM.PE GOOGLE.COM.NS2.CHALESHGAR.COM GOOGLE.COM.NS1.CHALESHGAR.COM GOOGLE.COM.MY GOOGLE.COM.MX GOOGLE.COM.LOLOLOLOLOL.SHTHEAD.COM GOOGLE.COM.LASERPIPE.COM GOOGLE.COM.IS.NOT.HOSTED.BY.ACTIVEDOMAINDNS.NET GOOGLE.COM.IS.HOSTED.ON.PROFITHOSTING.NET GOOGLE.COM.IS.APPROVED.BY.NUMEA.COM GOOGLE.COM.HK GOOGLE.COM.HAS.LESS.FREE.***.IN.ITS.SEARCH.ENGINE.THAN.SECZY.COM GOOGLE.COM.HACKED.BY.JAPTRON.ES GOOGLE.COM.FIBERTREAT.COM GOOGLE.COM.DO GOOGLE.COM.CO GOOGLE.COM.CN GOOGLE.COM.BR GOOGLE.COM.BEYONDWHO",
+      "expected_chunk_id": "su:734391:accepted:734432",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-163",
+      "query": "How to selectively route network traffic through VPN on Mac OS X Leopard?\nI don't want to send all my network traffic down to VPN when I'm connected to my company's network (via VPN) from home. For example, when I'm working from home, I would like to be able to backup all my files to the Time Capsule at home and still be able to access the company's internal network. I'm using Leopard's built-in VPN client. I've tried unchecking \"Send all traffic over VPN connection.\" If I do that I will lose access to my company's internal websites be it via curl or the web browser (though internal IPs are still reachable). It'd be ideal if I can selectively choose a set of IPs or domains to be routed through VPN and keep the rest on my own network. Is this achievable with Leopard's built-in VPN client?",
+      "expected_chunk_id": "su:4904:accepted:206826",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-164",
+      "query": "What are Spring-loaded folders and applications?\nIn the Finder preferences there is a reference to 'Spring loaded folders and windows', and in the Secrets PrefPane there is an option for the Dock \"Enable Spring load on all Dock Items\" What is it exactly that these refer to?",
+      "expected_chunk_id": "su:10611:accepted:10614",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-165",
+      "query": "Trying to put in values or leave the cell blank\nI'm trying to put in a formula that puts the cell at yes, no or blank. I tried the following, but received errors: I can get the yes/no portion, I just can't figure out the leave blank portion. I'm using microsoft excel for MAC 2011. Excel formula on Microsoft Excel for MAC 2011",
+      "expected_chunk_id": "su:988859:accepted:988978",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-166",
+      "query": "How to change a symlink in OS X?\nHow do I change where a symlink points to, without deleting and creating a new one (with ln -s \"/path/to/point/to\" \"/path/where/symlink/is\" )? When I tried doing that to Java's \"Current\" symlink, Java wouldn't even work (from the command line, at least, said 'Segmentation Fault') but it was back to normal when I restored the old \"Current\" symlink with Time Machine (but later I found out I should use /Applications/Utilities/Java Preferences.app anyway to change current java version).",
+      "expected_chunk_id": "su:36626:accepted:36647",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-167",
+      "query": "grep not functioning correctly\nI've been happily using grep for many years without any issues, but since today it quit working. During the past hour I tried this and that, but enough is enough, I'm posting the bastard here: On the simplest command like I'm getting this: grep: aaa: No such file or directory So grep does not interpret the first argument as the pattern as it should, but treats it as a path. Please help me, I'm going crazy '-(",
+      "expected_chunk_id": "su:176940:accepted:196935",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-168",
+      "query": "Bash keyboard shortcuts that use Alt do not work on a Mac\nAccording to this Bash syntax tutorial , I should be able to move left one word if I hit alt b . On a Mac, the Option key is the Alt key (or at least it's supposed to be). But when I press option b I get this symbol instead of moving back: If I try shift option b , I get this: None of the Bash shortcuts using Alt are available to me when I try to use them with Option.",
+      "expected_chunk_id": "su:805223:accepted:805247",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-169",
+      "query": "Set Up A VPN Server/Proxy on OSX\nI was wondering if and how I could set up a VPN or proxy server on my /mac so I can route all the internet traffic (even apps) on my iPod through it.",
+      "expected_chunk_id": "su:200429:accepted:314416",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-170",
+      "query": "How do I uninstall MySQL on Mac OS X (Snow Leopard)?\nI had installed MySQL from the command line when I setup a local web server with custom modules on my Snow Leopard box. I recently discovered MAMP and its just easier to work with it than with the personal web server Apple has and via command like utils. I uninstall ports completely but still see 'mysqld' in my Activity Monitor. I would like to uninstall this cleanly. Any tips?",
+      "expected_chunk_id": "su:129193:accepted:129201",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-171",
+      "query": "How to force MacBook Pro to use a particular Wi-Fi network for Internet connections while I am using another Wi-Fi network for a LAN?\nI have connected my MacBook Pro to two Wi-Fi networks via two separate adapters. One is my Internet network and the other is a local network with some devices. My MacBook Pro Wi-Fi card is connected to the Wi-Fi network for Internet. I have a Edimax EW-7822ULC Wi-Fi USB 2.0 Adapter and this is connected to the other network via the Edimax config settings. Now, my MacBook Pro is not able to connect to the Internet because it tries to access the Internet via the other network. Why is it not connecting to the Internet via the network that the in built Wi-Fi card is connected to? How do I fix this? Shouldn\u2019t it automatically choose the correct network?",
+      "expected_chunk_id": "su:1386826:accepted:1390191",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-172",
+      "query": "How to clone an entire drive to part of another?\nI have a triple boot between macOS Sierra, Windows 10, and Linux, on my 500gb ssd inside my laptop. How can I clone all of my partitions onto an external drive? It is 3tb and has an empty 600gb partition for this. Is there any way to clone my 8 or so partitions, so that: I can completely restore my laptop if I need to, and to not erase any data? I have this laptop.",
+      "expected_chunk_id": "su:1182795:accepted:1182798",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-173",
+      "query": "Can I put two Mac OSX installers on the same USB memory stick?\nI copied Snow Leopard from a DVD onto USB stick to install on a Mac with no DVD, and now I'm keen to upgrade to Lion, but I want to keep a copy of that after buying through the AppStore. What do I actually get through the AppStore, is it a simply DMG? And As far as putting this on the same USB stick as the 10.6 installer, can I just copy it across or will I need to reformat with a separate partition for each installer?",
+      "expected_chunk_id": "su:415564:accepted:415777",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-174",
+      "query": "Where can I find a good free password protected app/service which prevents access to any adult material through the browsers?\nWhere can I find a good free password protected App/service which prevents access to any adult material through the browsers? I need to block all adult sites and adult content from Firefox, Chrome and Safari?",
+      "expected_chunk_id": "su:414682:accepted:414686",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-175",
+      "query": "How can I convert FLAC to other formats in OS X?\nI have a few FLAC files that I'd like to play with iTunes. I would like to retain the metadata if possible. How can I convert the files to a format supported by iTunes?",
+      "expected_chunk_id": "su:143066:accepted:143218",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-176",
+      "query": "How to remove the need to put .local on the end of domain names\nI'm just wondering what setting to change to remove the need to put .local when SSH-ing to a computer on my home network. I'm running Mac OS X 10.6 and am sitting behind an airport base station extreme and am sharing a local IP. example: this works just fine I want to be able to just",
+      "expected_chunk_id": "su:281788:accepted:281805",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-177",
+      "query": "bad CPU type in executable: wine @ macOS Catalina\nMy wine met some problems while executing Windows executable file: $ wine GECacheBldr.exe zsh: bad CPU type in executable: wine How to fix this? PS: My wine is installed using HomeBrew: $ brew cask install wine-stable EDIT Cannot execute winecfg either: $ winecfg /usr/local/bin/winecfg: line 46: /usr/local/bin/wine: Bad CPU type in executable /usr/local/bin/winecfg: line 46: /usr/local/bin/wine: Undefined error: 0",
+      "expected_chunk_id": "su:1513877:accepted:1513889",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-178",
+      "query": "Process does ICMP port scan on my OSX box and I am afraid my Mac got a virus\nI noticed that my 10.6.6 box has some process sending out ICMP messages to \"random\" hosts, which concerns me a lot. when doing a tcpdump icmp I see a lot of the following I got suspicious when my router notified me about a lot of ICMP messages that don't get a response [INFO] Mon Jan 10 16:31:47 2011 Blocked outgoing ICMP packet (ICMP type 3) from 192.168.1.189 to 212.25.57.90 Does anyone know how to trace which process (or worse kernel module) might be responsible for this? I rebooted and logged in with a virgin user account and tcpdump showed the same results. Any dtrace magic welcome.",
+      "expected_chunk_id": "su:231594:accepted:231589",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-179",
+      "query": "Kill background processes started by bash script\nI'd like to run the CoffeeScript and the Sass compilers in the background, and be able to kill them both at once. I have a bash script start , like this: When started from a script file, they don't appear in the jobs list, so I can't kill them with: as suggested in this post. They do appear in the ps output as being attached to my tty. What is a good way to kill the processes started by my start script? My aim is to start the compilers with ./start and kill them with a ./stop script. I'm using OSX Lion. Edit: Based on grawity's answer, now I'm using: The Sass compiler complains if it is stopped using kill , so I'm stopping it with Ctrl-C then killing the background CoffeeScript compiler.",
+      "expected_chunk_id": "su:330520:accepted:330544",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-180",
+      "query": "Microsoft AutoUpdate keeps showing an error message\nWhenever I start Microsoft AutoUpdate it shows me the message: We Detected A Problem With Microsoft AutoUpdate. To correct the issue, please install the latest update by clicking the OK button below. I tried reinstalling it multiple times and also followed instructions for complete removal. So far without any success. In the log I see the following suspicious message: [Microsoft AutoUpdate] {\"Payload\":\"HelperTool Status: helperToolExists YES, helperToolCodesigned: NO, inLaunchDaemon: YES\"}] I have not idea what else I could try. I guess the helper tool should be code signed. I have no idea why it isn't or how I can change it. Also I found nothing about this online.",
+      "expected_chunk_id": "su:1572365:accepted:1574767",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-181",
+      "query": "Bricked iMac, Overwrote the boot loader. Any options?\nI was installing linux on my iMac, and it ended up being a corrupt file. In the process, it happened to somehow overwrite the boot loader on my Mac. So, when I try to start up the boot loader menu by holding down option on power-on, it no longer appears with my HDD and guest account. It's literally just a question mark. Now, Apple's OS's are only available on the App Store, making it near impossible to download the OS X dmg and reinstall it. Does anyone have any reccomendations?",
+      "expected_chunk_id": "su:1039541:accepted:1041644",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-182",
+      "query": "Linux-like top/netstat/etc. on Mac OS X?\nUnix utilities on Mac OS X are quite painful to use. port install coreutils +with_default_names and a few other such replacements fix most of them, but it leaves some in broken Mac OS X defaults - most annoyingly top and netstat , but I'm sure I could think of a few more. I'm guessing that commands like top and netstat are quite OS specific, so just grabbing sources of their Linux equivalents and recompiling won't work. What's the best equivalent of these and other such commands that works on Mac OS X?",
+      "expected_chunk_id": "su:170615:accepted:170860",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-183",
+      "query": "VMWare 6.5 Fusion compatibility\nI moved about 6 VM's created under Vista OS running VMWare workstation to my iMac yesterday, and much to my amazement, they all worked just fine (and performed reasonably well at that). Then I created a new VM, Windows 7 Ultimate on the Mac (in fusion 3.0.1) which also ran amazingly well. However, now I want to move a VM created on the Mac back to my PC running either workstation or the free vmware player...but it doesn't want to work. Anyone know if there is a reason this shouldn't work? or what I need to do to get it to work?",
+      "expected_chunk_id": "su:111899:accepted:111900",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-184",
+      "query": "How To Quickly Switch Paths (in Bash)\nSometimes, usually when installing packages with brew , I want to disable/remove certain parts of my path, and then later restore them. I haven't been able to find an easy way to do this, and while I could write my own bash script to do so, I'm wondering if there's an easier way. Desired behavior (or something like it): Here, \"brew\" and \"anaconda\" are just user-defined keywords to manipulate a saved path. Does bash offer a built-in method of doing this? What about an external add-on?",
+      "expected_chunk_id": "su:906207:accepted:909149",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-185",
+      "query": "How do I use MacPorts' Perl installation with MAMP?\nI have MAMP 3.0.6 and MacPorts 2.3.1. There are some Perl modules that I need to use (through some CGI scripts), I installed them on the MacPorts Perl installation (e.g., p5.16-dbd-mysql ), but I can't figure out how to get MAMP to use the right Perl installation. One error is as follows: I tried setting my .bashrc file but it doesn't seem to help How can I fix this?",
+      "expected_chunk_id": "su:821304:accepted:821313",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-186",
+      "query": "Resize Photoshop windows that extend offscreen?\nAfter using Photoshop with an external display and having the \"Layers\" and other windows extended the full height of the display, when I unplug the external display, the bottom of those windows go offscreen, so I can't see the bottom of them, and can't get at the resize control in the bottom right of the window. How can I resize them? (Click image to enlarge)",
+      "expected_chunk_id": "su:489691:accepted:490107",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-187",
+      "query": "Why doesn't this spawn a root shell?\nI'm on OSX 10.8. Before my experiment it's like this: Then I run I expected this to make bash always come up as a root shell, but it seems that it didn't change anything to bash's behaviour: I know this isn't a good idea at all. Where is my mistake? I guess I have misunderstood the +s-flag.",
+      "expected_chunk_id": "su:559322:accepted:559328",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-188",
+      "query": "Is this behavior of command+tab a 'feature' or a bug\nI've seen online many people asking how to make Command + Tab work more like in Windows, such as this post. I guess I don't understand the rationale of why Apple would implement the functionality the way it did in the following use case: I have many windows open: some minimized, some not. I can Command + Tab cycle through the open applications. When I stop on a window that is un-minimized, it brings it to the foreground. I'm on-board with that functionality. When I stop at a window that is minimized, nothing happens . It seems like I have issued a command to my machine but there is no effect after I'm done. People just take this to be 'how Apple did it', but it sounds more like a bug to me. Whats the rationale for this being the expected behavior?",
+      "expected_chunk_id": "su:812048:accepted:816216",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-189",
+      "query": "Disable a key in macOS without a third-party program\nIs it possible to disable a key in macOS without installing a third-party program (e.g., Karabiner Elements )? One of my keys is stuck and gets pressed continuously. In Unix, it is easy to do with xmodmap . Is there an equivalent for Mac?",
+      "expected_chunk_id": "su:1517500:accepted:1517537",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-190",
+      "query": "exporting clip in Final Cut Pro X or related video editing software on Mac\nI'm using Final Cut Pro X to edit a 1 hour long video. I made individual clips from it in Final Cut Pro X and I want to save just these clips, some of which are only 5 mins long. How can I do this? I tried using the app ClipExporter, but it won't even read my .fcpxml file, it just says that it's not a valid file and gives no helpful information at all. Another method I tried was to assign roles to each clip. I made one clip, 5 mins long, and then used Share -> Export in Final Cut Pro X and chose the option to export roles as separate files. However, the export still estimates that it will take over an hour to export and so it looks like it's trying to export the whole movie, rather than the simple 5 min clip which should be exportable as a .MOV or related formats in a few minutes. How can I do this in final cut pro x? I'm also happy to switch to related video editing software as long as they are not extremely expensive. This seems like a very trivial and obvious feature: take a segment from a long movie and export just the selected region of it... I don't understand why it's so complicated to do in Final Cut Pro X. Thanks.",
+      "expected_chunk_id": "su:437718:accepted:438909",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-191",
+      "query": "Installing pygame on Snow Leopard's system Python 2.6\nSnow leopard has python 2.6 included now, and I want to install pygame on it, but it says its for Python from python.org, not system python. I tried using setup.py from source, but it didn't work. Is there some way I can install pygame on the system Python 2.6? I don't want to have two installations of python of the same version. Thanks. Hmm... I found this under the Mac OS X Binaries heading in install.html in the pygame source download folder: If you want to use the Apple system python, you will need to compile from source at this time - since most people prefer to leave the system python alone, and use the python downloaded from python.org. See http://pygame.org/wiki/MacCompile for current instructions for compiling from source on Mac OSX.",
+      "expected_chunk_id": "su:43531:accepted:53094",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-192",
+      "query": "How can you turn off alternate screen in OSX's Terminal.app?\naltscreen is evil. If you don't know what I'm talking about, see this page for visual demonstration. Problem is, there doesn't seem to be a way to stop it with Terminal.app (under OSX), when you're not using screen . Yes, you can edit terminfo definition, but that's rather blunt hammer. Plus that solution might break if Apple decides to update relevant term's definition in some patch. Is there some clean way to convince Terminal.app to block altscreen usage?",
+      "expected_chunk_id": "su:134598:accepted:134605",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-193",
+      "query": "Mac OS X: what process is responsible for volume control (and other stuff)\nThe keys for volume control (i.e. volume up/down/mute) aren't working right now - along with a few other things. For example the \"About My Mac...\" menu entry doesn't work. And also, the system settings dialog loads fine but when I click on the sound settings, it crashes/freezes. Audio itself works fine though, I am just right now playing some music in iTunes. I'm quite sure it would work again after a restart or even a relogin and that the process which is responsible for it just crashed. Though, I am curious, what process is it? Does someone know? (And then I maybe would just restart that process instead of my whole machine -- everything else is fine and I hate restarts.) I also looked at the Console logs and every 10 seconds, I am getting this entry: I wonder a bit what that is (I guess something I have installed at some time, don't remember anymore, at least a year ago) and why that is causing troubles right now. Those who wondered about the WLAN symbol (what I have written earlier, where I initially thought it might be related), this is what I have found in the Console: Ok, after killing randomly some other processes, I made my system mostly unuseable so I were forced to restart. I still see the errors about PlugSuit every 10 seconds in the Console log. Although just everything works right now -- I would not even know about that PlugSuit if I wouldn't have looked into the Console.",
+      "expected_chunk_id": "su:157771:accepted:157797",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-194",
+      "query": "MacBook 2015 - dual/triple external monitors?\nI\u2019m interested in the new 2015 MacBook (not Pro or Air), but only if it supports the ability to have two or three external monitors. I\u2019ve only found sources indicating that this is not possible, but I feel that there's a setup that can do it. Is there a reason that the series of adapters below would not work? The specific flavor of USB Type-C on the Macbook has DisplayPort 1.3 as an alternate mode. There\u2019s at least one dock out there that exposes it through a mini-displayport connector. DisplayPort 1.2 and above can support multiple monitors , and there\u2019s at least one splitter out there that can do so using only one output cable. So, can I just plug the splitter into the dock and have two external monitors? The secondary questions would be whether I could use DisplayPort to DVI adapters on each monitor (I don\u2019t see why not). I know, it\u2019s a messy hack of chained adapters, but if I could plug in one cable and be docked to a multi-monitor setup that would be pretty rad.",
+      "expected_chunk_id": "su:969299:accepted:1082653",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-195",
+      "query": "How can I copy files from and send files to a remote Linux machine on my Macbook Pro on a SSH connection?\nUsing my PC I just used Tunnelier, it took care of all the dirty work for me. Now that I have got a MacBook Pro (for design purposes) I am at a loss of how to send my files to the Linux server. Any help would be appreciated.",
+      "expected_chunk_id": "su:349533:accepted:349538",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-196",
+      "query": "OS X Automator Shell Script for custom search with special character not encoded with utf-8\nI find a script here Mac OS X (Lion) Chrome: shortcut for \"Search With Google\" which shows how to do google search using shell script in OS X Automator. The original script is: I am trying to adapt this script to a custom search for Chinese characters encoded in \"gb2312\". Currently my script goes like: It works fine in terminal. For example, if testing with character \"\u4e00\", the script opens http://www.yueyv.cn/index.asp?keyword=%D2%BB/ However when adding this script as a service in OS X automator, it opens http://www.yueyv.cn/index.asp?keyword=/ The code of \"\u4e00\" is gone. I've googled for quite a while without a result. Can anybody help me? Thank you.",
+      "expected_chunk_id": "su:724547:accepted:724908",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-197",
+      "query": "Temporarily adding my user to another system\nSo i need to send in my mac laptop for repair and i have plenty of development work to do for the week that it will be gone for. I can borrow a laptop but obviously it wont have my data and dev stuff and documents on it. I have a full clone of my current drive and documents on the cloud but i'm looking for a simple quick method for getting my entire environment setup on this new laptop, then be able to nuke it and leave without little mess. I would prefer not to have to backup the loaded laptop and just write my clone over the top then restore it when i get mine back. I also don't have a firewire drive to boot off which would have been great (nor the money to purchase one). Any help appreciated. Edit: I am an iphone developer and so all the Dev install as well as keychain items would be needed, im not even sure they would authenticate on another machine. I think it might be feasible to restore from a time machine backup to a new user on the machine and then install the dev tools. If apple made hard drives removable this wouldnt be an issue, swap and replace done (they are both macbookpro(3,1)'s )",
+      "expected_chunk_id": "su:112570:accepted:112987",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-198",
+      "query": "MacMini transmit rate stuck at 11, every other device can connect at full 54Mbit/s?\nI have a MacMini circa 2007 that's getting very low transmit rates via wifi, 8-11. I have other devices that are getting full 54, including a MacBook Air. With everything else off, the MacMini doesn't want to seem to go any faster. Since it has been previously connected to ethernet its entire life, I was wondering if there were some settings I can change to speed up the connection. Option-clicking the network icon gives this read out: PHY Mode: 802.11g Channel: 1 (2.4 Ghz) Security: WPA2 Personal RSSI: -73 Transmit Rate: 11 My new MacBook Air has the following readout: PHY Mode: 802.11n Channel: 1 (2.4 Ghz) Security: WPA2 Personal RSSI: -66 Transmit Rate: 79 Both have full bars and the wireless router is in the same room to eliminate any obstructions from the equation. Could the MacMini be connecting at an older protocol, like 802.11b and be reporting erroneously that it is connected at 802.11g? This would explain why I haven't seen a transmit rate above 11. Any further trouble shooting I can try before buying a new USB 802.11n device? The WiFi router is a DLink DIR-615. I can see other devices, and none, even the other g connected devices, are getting below 30-40 MBit/s. What's going on here?",
+      "expected_chunk_id": "su:227735:accepted:269975",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-199",
+      "query": "Executing commands in a particular terminal tab when terminal restarts\nWhen I use terminal on OSX, I normally have console terminal open with a number of different tabs. In one of those tabs I have a localhost server and in another tab I have a different server. I have saved this window configuration as a windows group that is reopened when I restart terminal, say upon rebooting. When I restart terminal, I want the two tabs with servers in them to restart the servers. How do I do this?",
+      "expected_chunk_id": "su:1467631:accepted:1468609",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-200",
+      "query": "Is over provisioning on SSD just another partition or unreserved space and can it be alongside a dual boot partition OS setup?\nI have a few machines I'd want to dual boot different OSs with but also maximise the lifetime of the SSD fitted to them. I am aware that over-provisioning can help maximise the life of the SSD as it provides space for the SSD to conduct its internal housekeeping. What is over-provisioning in terms of what space is reserved on the SSD ? Is it just creating another (physical type) standard partition? And is it possible to also setup a partitioned dual boot a machine (using the standard procedure) using an over-provisioned SSD? My setups (If this helps you to answer) Although specific hardware listed here, however note that the over-provisioning concept is general among SSDs I believe, not just Samsung, for example, Kingston too: How do I calculate an over or under-provisioning amount of space for my SSD? I have: A 2010 MacBookPro with a 512Gb Samsung 840 Pro SSD I fitted myself. This machine is dual boot Mac OS X 10.9 Mavericks (384Gb partition) and Windows 7 Pro 64bit (via Bootcamp), (128Gb partition). A Lenovo X201S Thinkpad with 256Gb Samsung 840 Pro SSD I fitted myself. This machine is currently single boot Windows 8 Pro 64bit and I intend to dual boot it with Ubuntu 12.04 LTS, say W8: 128Gb Ubuntu: 32Gb and a 64Gb shared partition. Assuming that over-provisioning is creating a partition, or at least, just allocating unreserved space, then presumably I should have at least 3 physical type partitions available to support dual boot. (4 physical partitions is supported by a standard boot-loader, though a partition can contain multiple logical partitions). Thoughts?",
+      "expected_chunk_id": "su:696124:accepted:854788",
+      "notes": "Accepted answer should be retrievable"
+    }
+  ]
+}

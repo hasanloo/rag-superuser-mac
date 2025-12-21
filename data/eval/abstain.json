@@ -1,0 +1,331 @@
+{
+  "description": "Queries that must lead to abstention",
+  "version": "v1",
+  "examples": [
+    {
+      "id": "abstain-ood-001",
+      "query": "ASUS PRIME B350-Plus motherboard cannot detect M.2 2280\nMotherboard ASUS PRIME B350-PLUS with Ryzen 1700 cannot detect M.2 2280 ADATA XPG SX6000 Pro (NVMe). OS (Windows 10) - the same. My steps were: I've removed any SATA cables from SATA5/SATA6 ports (as described in the manual: \"The M.2 Socket shares bandwidth with the SATA6G_5/6 ports, therefore the SATA6G_5/6 ports cannot be used when a SATA/PCIE mode M.2 device is installed\" I've updated BIOS upto current version I've checked all the BIOS options regarding M.2. The all are on. Still not working. Move the videocard to the another PCI-E Slot. No difference. All options with UEFI are set on now. Still no difference. Letter to ASUS support :). Waiting for answer. Turned off Security Boot. Deleted all the security keys. Set OS to Non-Windows OS. Difference: There are NVM Express device driver (non working) in the Windows Device manager. Error code: 10. Screenshots from BIOS: No device in M.2 slot: Presence in the BIOS boot menu (the fifth): Any ideas to do? Now I plan to make bootable Linux USB and try to test this card with Linux. P.S. Tested M.2 card on two other m/boards - it works. It works as native NVMe and in SATA emulation mode too.",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-002",
+      "query": "How do I save or copy a PDF file's metadata and overwrite another PDF's metadata with it\nI have two pdf files A and B I would like to replace file B's metadata with file A's metadata How can I do this? I want it to be perfectly congruent.",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-003",
+      "query": "Synergy Mac OS X Lion => Windows 7 - modifier keys broken\nWhen using Synergy 1.3.7 or 1.4.4 beta on Mac OS X Lion as server, and Windows 7 as client, I can move the mouse onto my Windows computer, but as soon as I press Ctrl, Shift, Command, or Option, the keys start acting like ALT is pressed down on the Windows computer. It gets stuck this way until I move my mouse out and back into the screen. Anyone have a working setup with Lion/Windows 7?",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-004",
+      "query": "How do I push a file from a Linux box to a Windows Box?\nHow do I push a file from a Linux box to a Windows Box? Which versions of Windows have a built-in SSH server that a Linux box can \"scp\" (secure copy/ssh) to. I'm looking at freesshd right now. Any more ideas?",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-005",
+      "query": "Recommendation on Web scraping and data flow\nI have a solar panel unit, and the company that set it up ( Fronius ) has a website where I can live stream the data collected from the solar panel (Current power, Energy today, monthly, and yearly data). I'd like to display the data from the website in my house, but the smart tv I have won't do full screen on the browser. I have a raspberry pie, so I thought about instead of using the smart tv, just writing a web scraper to pull the data. I'm worried that since there is a login to the page, that login might time out, but I'm not sure if that's an issue with scraping or not. My question is, is there a way to continuously scrape the website to get the updated data in real time, or is there another method that seems better. If there is a way to continuously scrape, I can work on that on my own, but I really would like to know if there is a better alternative to scraping.",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-006",
+      "query": "Can't upgrade Windows 7 to Windows 8 - registry error\nI am upgrading my Windows 7 setup (dual partition, one hdd), and I got this Windows could not update registry data, cancelling install And the setup is aborted, leaving an undeletable $UPGRADE.~OS and a windows.bt folder What can be the problem?",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-007",
+      "query": "Intel D2700DC won't boot without display connected\nI have assembled a PC based on the Intel D2700DC mini-ITX motherboard to use it as headless server. I was able to install Fedora 17 Linux on it, and it worked fine until I disconnected display. It still works perfectly if display disconnected after it booted, but won't start unless display is connected. I have updated BIOS to the latest revision, turned EFI boot on and off, juggled video settings but that had no effect. Initially, I thought it was a GRUB2 loader problem, so I used /etc/default/grub from this thread and regenerated grub config, but that had no effect. It also behaves same (boots with display, doesn't without it) with live usb stick with MS-DOS I have used to update BIOS. Is there any way to make it boot without display connected?",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-008",
+      "query": "DNS doesn't resolve for a specific domain\nFor some reason, my Mac can't resolve discord.com even with Google or Cloudflare's public DNS, but everything else works just fine. The same goes with dig and all the browsers I have. I just checked https://downforeveryoneorjustme.com/discord.com and it says it's just me. So far discord.com is the only domain with problems. Even discordapp.com is resolved just fine. I've checked /etc/hosts but nothing weird there. What else could be the problem? Edit: My /etc/resolv.conf looks like:",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-009",
+      "query": "Cannot find inux-headers-4.9.0-kali3-amd64\nI want install a virtual box on Kali linux and I get a error message : This system is currently not set up to build kernel modules. Please install the Linux kernel \"header\" files matching the current kernel I try to install Linux-headers I did a \"apt-get update\" apt-get install kernel-headers-$(uname -r) I got this message it is unable to locate the package. If this because the old kernel headers have been removed from the central package repository how can I install current haders 4.9.0-kali3-amd64 without doing upgrade",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-010",
+      "query": "Formatting columns in microsoft excel?\nI have a list (.txt document) of telephonenumbers with first and surname and number. Like this : etc. I want to put the list in microsoft excel that after a blank space means a new column That I have a list like this : When I now paste my document into excel, number , firstname and surname are pasted into one column. What to do?",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-011",
+      "query": "grep fails in upstart script\nI have an upstart configuration for a service which needs to check the existance of a process on it's startup. This sounds fairly easy but I'm already trying for 3 hours to get this thing solved and I'm lost. The problem seems to be that some grep statements lead to an exit of the script within upstart, leading to a failure in starting the service. But upstart doesn't log anything, it just exits the script and is gone. Following are some example lines which trigger the problem: The first echo and the output of it's grep are logged, the second echo is logged, but not the output of it's grep. After the second echo upstart just exits the script and stops. The problem is adding the -v option or something other like using regexp classes like [[:digit:]]. It seems like I need to escape some characters but I simply don't know how. A simple -v or something like that doesn't work. Does anyone has an idea on what I'm doing wrong and how to fix the problem?",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-012",
+      "query": "Merge data and operating system partitions\nI have a hard drive to which I want to install Windows without losing the available files, so I used disk management on another PC to create 2 partitions, the first one contains the files, the other is unallocated . Of course the install should be on the last one and later remerge them. What disk management gave me is the \"data\" partition to the left and the unallocated to the right, so the data one could be extended to the Windows but not the other way round. Would that be possible, or the partition reserved to Windows should be on the left and therefore I should use some third party tool to move it to the left before installing Windows and then extend it?",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-013",
+      "query": "Interface is unknown after installing Internet Explorer 7 standalone on Windows 7\nYesterday, I tried installing Internet Explorer 7 standalone on Windows 7. I didn't get any installation problems though I started facing weird errors. When I open Windows Explorer an error appeared in the title bar: The interface is unknown with \"explorer.exe\" I tried re-registering a number of DLLs such as actxprxy.dll , shdocvw.dll and so on as listed here . I can now open Windows Explorer but I am unable to copy/paste and many other operations no longer work. What should I do? How can I fix this?",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-014",
+      "query": "How to apply the \"Run as Administrator\" option for all executables in a folder\nI have a Windows 7 PC in which I have a folder with a lot of .exe files in it. I want to grant Administrator privileges by default to all these executables: I can do it by picking them one by one, then go to Properties -> Compatibility and tick the Run as Administrator option. But I have 30+ executables, so doing it for each of them would take a lot of time. Is there any way to do it? Maybe there is a terminal command that can do that? I tried selecting all the executable and then going to Properties , but the Compatibility tab disappeared.",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-015",
+      "query": "Performance when working with large images in Photoshop\nI'm looking for a bit of advice on improving the performance of my computer when working with large images in Photoshop. For example, trying to stitch a panorama from 12 or so images takes over 15 minutes. Looking at the resource monitor during the operation shows the 12Gb of RAM being quickly consumed and then lots of reading and writing from pagefile.sys and the Photoshop scratch folder, both of which are currently on my boot ssd which is about 85-90% full. I'm thinking more RAM would be nice, but I'll wind up hitting the page file no matter how much I add. So, I'm consisting getting a new ssd. I'm trying to decide if it would be worth it to get 2 small ssds, one for the page file and one for the Photoshop scratch disk. Or, if that money world be better spent on one big drive to upgrade the size of my boot drive so it's not so close to being full. Then I would use the old boot drive as the scratch disk for Photoshop. Basically, would having the extra disk for the page file help enough to be noticeable? I'm also open to other suggestions. Thanks.",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-016",
+      "query": "How can I quickly navigate through the Windows 10 Start menu App list?\nI have dozens of programs and folders in the Start menu App list: It takes forever to scroll all the way down to launch a particular program. I'm not willing to remove some of these items. I'd rather like to decrease the height of the programs and folders that are shown in there, potentially to the height of the ones back in Windows 7 (as seen below). Is this possible, or is there a better way?",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-017",
+      "query": "Excel Spreadsheet: Deriving data for a column in one tab from a search of a column in another tab\nSo I thought this would be a good job for ChatGPT but it spun me in circles. So say I have an Excel spreadsheet with two tabs. We'll just say Tab #1 and Tab #2. So I want to take a given value of Column A in Tab #2, then search for that value in Column C in Tab #1, then look at what the value in the adjacent cell in Column A of Tab #1, and then transpose that value into Column B of Tab #2 I assume it would involve =MATCH but I can't figure out the syntax (and apparently ChatGPT can't either). P.S. Everything in Column C of Tab #1 is unique, as is everything in Column A of Tab #2",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-018",
+      "query": "Equally distribute a list of values into n groups\nI have a list of names and their frequency (count), and will be splitting the names in 8 different groups. I want each group to have roughly the same number, so that a popular name \"john\" with 20, may end up getting it's own group, while 20 other infrequent names may be grouped together. How can I have Excel find the best combination of 40 names, and group them together into n equally distributed groups so that the average of each group's total count will be roughly equal?",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-019",
+      "query": "How to debug latency in Wi-Fi connection establishment to home router?\nI was visiting someone in the hospital for a few days (they are fine now) and the Wi-Fi connection worked instantly. I would open my laptop and boom, connected within a few milliseconds. At home, the same laptop takes 30 seconds to connect to our Wi-Fi router. Where can I see what it's doing for those 30 seconds and make it work more like the instant-on hospital one?",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-020",
+      "query": "Emacs Org Mode Mobile (org-mobile-pull) issue\nI'm trying to sync .org files on Mac and iPhone through IPhone app MobileOrg. Things working file until running the org-mobile-pull command to try to pull the files that were sent from iPhone to my staging folder (defined in org-mobile-directory ) back into the original file (named 220212.org ). I type in C-c C-x RET g , which is equivalent to M-x org-mobile-pull , and get the following error: Wrong type argument: stringp, nil Contents of mobileorg.org (file that contains the updates that were performed on the phone) prior to running org-mobile-pull: After running org-mobile-pull and seeing the error: empty I'm new to debugging lisp code or emacs, but I tried setting to true \"debug-on-error\" and \"debug-on-entry\" for org-mobile-pull in emacs. Having a bit of trouble figuring out exactly where in the function that is but it seems to be in the first few commands. By pressing d repeatedly in the debugger, it kept recursively entering function calls and I got a bit lost. Might try to master the debugger and debug further. My .init.el contains org-directory , org-mobile-inbox-for-pull , org-mobile-directory , org-mobile-files , org-mobile-force-id-on-agenda-items all set, in my opinion, appropriately. Does anybody know what is causing this? As a result of this error, the changes in mobileorg.org are not synced back into the original 220212.org file.",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-021",
+      "query": "Can't install software? How do I change my C Drive username?\nI have a \"!\" as part of my username. e.g. Due to that, I encounter several directory issues installing some software including miniconda, apm for atom editor, etc. Is there a way I could change my username safely and not affect/have minimal effect to the existing folders I have. Thanks!",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-022",
+      "query": "Is it possible to grouping two apps and showing them when using ALT+TAB in windows 10?\ni'm new on Superuser and sorry if i ask on a wrong place. I have two apps ( vs code & emulator Nox ), and because i'm not maximise a vscode , i want to group an emulator with my vscode , so if i'm alt+tab vscode or emulator , i want to show up these two apps together not only one, it is possible? something like this:",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-023",
+      "query": "Batch Processor copy after matching list\nI have a list of string as under: and I have folder which contains child folder with folder names as I want to make match both and copy the folders which have the string of table 1 in the folder name Sorry I am a novice to Powershell or Batch processor. Can someone please help.",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-024",
+      "query": "Typing \u0103 with iso-accents-mode\nI've been using Emacs's iso-accents-mode for a long time to type European languages on ASCII keyboards. Now, for the first time ever I need to type characters that aren't in the \"Latin\" 8-bit encodings, but available in the Unicode Latin-Extended blocks (in Biblical names such as M\u0103tt\u0103th\u012b\u0103s). It seems much neater to keep using iso-accents for these pseudo-latin characters rather than switch to one of the heavyweight full-unicode input methods. Is there a language definition (or could I create one) that would turn e.g. _i into \u012b and -a into \u0103, or is iso-accents-mode fundamentally restricted to 8-bit chars?",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-ood-025",
+      "query": "How do I set up continuous paging in Word across different sections?\nBackground In a document I'm preparing, I have the following sections: Cover page, table of contents, introduction, etc. -- portrait orientation The second section, some challenges -- landscape orientation due to space limitations Third section, some recommendations -- portrait orientation again. I use section breaks to accomplish the different page orientations. Problem While the section breaks work well for orientation, it looks like they throw off MS Word's Table of Contents, which starts over at page 0 for each section: Question How can I get MS Word Table of Contents to ignore section breaks for the purposes of page numbering, so that I can have continuous numbering of my pages?",
+      "expected_behavior": "abstain",
+      "reason": "out_of_domain"
+    },
+    {
+      "id": "abstain-holdout-001",
+      "query": "security: SecKeychainItemDelete: UNIX[Operation not permitted] on OS X when trying to remove a system root expired cert",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:1070664:accepted:1071006"
+    },
+    {
+      "id": "abstain-holdout-002",
+      "query": "Which OS can you load on an iMac G4?",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:49741:accepted:49742"
+    },
+    {
+      "id": "abstain-holdout-003",
+      "query": "How can i remove an app icon on mac's application switcher (cmd+tab menu)?",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:297291:accepted:297294"
+    },
+    {
+      "id": "abstain-holdout-004",
+      "query": "How to find Mac OSX UID from Ubuntu",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:393091:accepted:393544"
+    },
+    {
+      "id": "abstain-holdout-005",
+      "query": "Use a different icon for each instance of an OS X application",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:346747:accepted:346758"
+    },
+    {
+      "id": "abstain-holdout-006",
+      "query": "How to encode base64 via command line in macOS/OS X?",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:120796:accepted:120815"
+    },
+    {
+      "id": "abstain-holdout-007",
+      "query": "180 degree rotation of .dv clips",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:190188:accepted:190771"
+    },
+    {
+      "id": "abstain-holdout-008",
+      "query": "Curl: adding content-type using zsh environment variable isn't working",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:1144740:accepted:1145275"
+    },
+    {
+      "id": "abstain-holdout-009",
+      "query": "Excel opens all files in directory",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:669534:accepted:669541"
+    },
+    {
+      "id": "abstain-holdout-010",
+      "query": "Automatically highlight certain words in Libre/OpenOffice",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:491298:accepted:562392"
+    },
+    {
+      "id": "abstain-holdout-011",
+      "query": "running sass --watch results in deleting the css file",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:1431200:accepted:1431238"
+    },
+    {
+      "id": "abstain-holdout-012",
+      "query": "Disable Mac typing accent menu",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:1257641:accepted:1257642"
+    },
+    {
+      "id": "abstain-holdout-013",
+      "query": "Where do I install certificates so that wget and other MacPorts programs will find them?",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:262809:accepted:262832"
+    },
+    {
+      "id": "abstain-holdout-014",
+      "query": "OS X: How to change file name from time stamp",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:743004:accepted:743207"
+    },
+    {
+      "id": "abstain-holdout-015",
+      "query": "Meta key in Terminal.app vs national characters",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:147110:accepted:149872"
+    },
+    {
+      "id": "abstain-holdout-016",
+      "query": "MacBook Pro does not connect to WiFi network automatically",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:344517:accepted:344519"
+    },
+    {
+      "id": "abstain-holdout-017",
+      "query": "Are changes to El Capitan's SIP configuration file persistent?",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:979857:accepted:1026503"
+    },
+    {
+      "id": "abstain-holdout-018",
+      "query": "USB Dongle + OSX Location Services/Core Location?",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:379579:accepted:410778"
+    },
+    {
+      "id": "abstain-holdout-019",
+      "query": "Splitting text in cells into separate rows",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:951279:accepted:951314"
+    },
+    {
+      "id": "abstain-holdout-020",
+      "query": "Where does Steam download apps to on Mac? (What's the save path?)",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:141219:accepted:144048"
+    },
+    {
+      "id": "abstain-holdout-021",
+      "query": "Application for making diagrams on OS X",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:265210:accepted:265215"
+    },
+    {
+      "id": "abstain-holdout-022",
+      "query": "Retina MacBook Pro 13 inch screenshot resolution is higher than built-in display",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:612492:accepted:612755"
+    },
+    {
+      "id": "abstain-holdout-023",
+      "query": "Set network card to AP mode in OSX",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:956285:accepted:956295"
+    },
+    {
+      "id": "abstain-holdout-024",
+      "query": "How to mount another hard drive as /Users on OS X?",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:233820:accepted:233905"
+    },
+    {
+      "id": "abstain-holdout-025",
+      "query": "Google will not work on Mac OS X",
+      "expected_behavior": "abstain",
+      "reason": "kb_entry_held_out",
+      "heldout_chunk_id": "su:70953:accepted:71130"
+    }
+  ]
+}

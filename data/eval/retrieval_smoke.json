@@ -1,0 +1,134 @@
+{
+  "description": "Retrieval smoke set (k=20) derived from retrieval.json; curated and stable across changes",
+  "version": "v1-smoke",
+  "provenance": {
+    "source_version": "v1",
+    "source_description": "macOS retrieval golden set based on Super User accepted answers",
+    "seed": 42,
+    "k": 20,
+    "max_jaccard": 0.35,
+    "note": "Generated once; manually maintained thereafter"
+  },
+  "examples": [
+    {
+      "id": "retrieval-smoke-001",
+      "query": "Is there a way to pause an already running scp process?\nI'm copying a large file using scp , and realized that the destination may not have enough space for it to finish. Is there a way I can pause it, possibly for several hours, and resume later? Also, if it fails ( no space left on device ), will I be able to resume it once I've cleared some space? (Note that scp is already running; solutions like using a different program will not work.)",
+      "expected_chunk_id": "su:503608:accepted:503614",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-002",
+      "query": "Is this behavior of command+tab a 'feature' or a bug\nI've seen online many people asking how to make Command + Tab work more like in Windows, such as this post. I guess I don't understand the rationale of why Apple would implement the functionality the way it did in the following use case: I have many windows open: some minimized, some not. I can Command + Tab cycle through the open applications. When I stop on a window that is un-minimized, it brings it to the foreground. I'm on-board with that functionality. When I stop at a window that is minimized, nothing happens . It seems like I have issued a command to my machine but there is no effect after I'm done. People just take this to be 'how Apple did it', but it sounds more like a bug to me. Whats the rationale for this being the expected behavior?",
+      "expected_chunk_id": "su:812048:accepted:816216",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-003",
+      "query": "Can't make PPTP VPN Connection via 4G Hotspot\nI am trying to connect to a known VPN. Through a normal connection (i.e., wireless -> ISP) it works. However, via my 4G modem, I cannot connect. Error message is here How can I examine the problem further? How can I find out more detail about the LCP: timeout? Computer is running OSX 10.6.something. Same problem happens via iOS systems, too.",
+      "expected_chunk_id": "su:265367:accepted:265383",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-004",
+      "query": "MacBook 2015 - dual/triple external monitors?\nI’m interested in the new 2015 MacBook (not Pro or Air), but only if it supports the ability to have two or three external monitors. I’ve only found sources indicating that this is not possible, but I feel that there's a setup that can do it. Is there a reason that the series of adapters below would not work? The specific flavor of USB Type-C on the Macbook has DisplayPort 1.3 as an alternate mode. There’s at least one dock out there that exposes it through a mini-displayport connector. DisplayPort 1.2 and above can support multiple monitors , and there’s at least one splitter out there that can do so using only one output cable. So, can I just plug the splitter into the dock and have two external monitors? The secondary questions would be whether I could use DisplayPort to DVI adapters on each monitor (I don’t see why not). I know, it’s a messy hack of chained adapters, but if I could plug in one cable and be docked to a multi-monitor setup that would be pretty rad.",
+      "expected_chunk_id": "su:969299:accepted:1082653",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-005",
+      "query": "Space bar doesn't work -- VoiceOver interfering?\nThe space bar on my late 2006 iMac with OS X 10.5.8 suddenly doesn't work. However, I just realized that if I have a word selected and hold down the spacebar for about half a second, the selection is read aloud. It works if I hold down Shift + Space . Plugging in a different keyboard didn't help; it's not a hardware issue. I've tried rebooting. Under Keyboard Shortcuts, I clicked the button to restore defaults. \"Enable access for assistive devices\" is off. VoiceOver is off -- at least I think it is. I've turned it on and off a few times. What else am I missing?",
+      "expected_chunk_id": "su:260587:accepted:260608",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-006",
+      "query": "How can I use ipfw to duplicate the effects of OS X's Little Snitch\nI'd like to know exactly what is leaving my laptop and going on the wire. I used to use Little Snitch for this, but apparently it's possible to do the same thing with ipfw. How would I go about doing this? Running OS X 10.6.4.",
+      "expected_chunk_id": "su:167246:accepted:167271",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-007",
+      "query": "How do I reset my root password for MySQL on Mac OS X Yosemite?\nI downloaded and installed mysql-5.7.16-osx10.11-x86_64.dmg and I am running MySQL with Pref Pane: http://dev.mysql.com/doc/refman/5.7/en/osx-installation-prefpane.html And I have attempted to follow the instructions on this page (Section B.5.3.2.2 Resetting the Root Password: Unix and Unix-Like Systems) http://dev.mysql.com/doc/refman/5.7/en/resetting-permissions.html Supposedly, completing steps 1 to 5 running shell> mysqld_safe --init-file=/home/me/mysql-init & will reset my root password but it doesn't do anything. I've also attempted step 6 to no avail.",
+      "expected_chunk_id": "su:1149206:accepted:1149273",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-008",
+      "query": "How can I open a terminal window on OSX?\nI am doing some testing on a computer running Mac OSX Yosemite. How can I open a terminal? - note the command key doesn't work either. Ive googled, but no luck.",
+      "expected_chunk_id": "su:1007480:accepted:1007481",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-009",
+      "query": "Is there any way to modify the shutdown options for Windows 7 on the login/lock screen red button\nI want to add an option on my Boot Camp enabled iMacs to add 'Restart in OSX' (using the command line shortcut) to the Red Shutdown button that appears in the right corner of the Logon screen and Lock screen for Windows 7. I can normally login to each workstation and click 'Restart in OSX' on the Boot Camp icon but I want to be able to restart into my OSX environment in a lab of 32 computers without taking the extra step of logging in to each.",
+      "expected_chunk_id": "su:337855:accepted:337927",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-010",
+      "query": "MacOS - Creating Symbolic Link for User Library from External HD to Primary HD\nI have a new 2018 Mac Mini. I use Macs a lot at work, but this is my first Mac for home use. I have about 4TB of documents, data, photos and other media … far exceeding the 512GB SSD primary drive. So I purchased a large external drive, and used the “Advanced Options” when setting up my user account to create my home directory on the external drive. This is working well, but there's a lot of chatter from the hard drive, especially at login, and I suspect it's due to accessing my Library folder. Is there any reason I shouldn't place my Library folder back on the SSD, and create a symbolic link to it from the external drive? I expect this would work just fine in normal use, but I am concerned about special situations, such as when I upgrade to Catalina.",
+      "expected_chunk_id": "su:1502204:accepted:1502304",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-011",
+      "query": "Google Chrome crashing on OS X Yosemite\nRecently Google Chrome has started to crash constantly on OSX Yosemite. I have been running the 64bit Dev Channel of Chrome successfully for a long time with no issues, recently it started to crash periodically and then fail to open up again without crashing. Give it a couple of hours and it does successfully load again. Thinking it was a dev channel issue, I completely uninstalled using CleanMyMac and installed the Beta channel. This suffered the same issue, so again I completely uninstalled the beta and installed the Stable channel. This too constantly crashes and then crashes immediately on re-launch. I am running a mid 2013 Macbook Air with 4gb RAM. OSX Yosemite 10.10.2 Within Chrome I have minimal extensions running. Chrome Hangouts uBlock JIRA Capture Any ideas what could be going on?",
+      "expected_chunk_id": "su:847419:accepted:847486",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-012",
+      "query": "Resize Mac OS Plus partition without losing data\nI have a 1000G external hard disk formatted with Mac OS plus. It is a Omega drive, which came by default with that format. Now I have 200G free space and would like to reformat this free space to NTFS. Is it possible to resize the partition without losing the 800G data?",
+      "expected_chunk_id": "su:230901:accepted:230905",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-013",
+      "query": "How to configure the IPv6 address on Mac OS X 10.6?\nI have automatically configured IPv6 address on my Mac OS X 10.6: and (I don't know is it necessary) But after I reconfigure the IPv6 address on Preference Pane (Networking) nothing changed. How could I change my IPv6 address? Update I have select FEE2:f68::1986:69af address. The reason I do this to prevent adding the %en0 to the address string.",
+      "expected_chunk_id": "su:333672:accepted:333682",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-014",
+      "query": "Why doesn't this spawn a root shell?\nI'm on OSX 10.8. Before my experiment it's like this: Then I run I expected this to make bash always come up as a root shell, but it seems that it didn't change anything to bash's behaviour: I know this isn't a good idea at all. Where is my mistake? I guess I have misunderstood the +s-flag.",
+      "expected_chunk_id": "su:559322:accepted:559328",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-015",
+      "query": "OS X says \"the standard extension is\" .jpeg, but according to whom?\nWhen I attempt to save a file as \"picture.jpg\", OS X unhelpfully informs me that the standard extension is \".jpeg\". I think the bazillion .jpg files on the web beg to differ, so where does Apple get this notion that it is supposed to be \".jpeg\"?",
+      "expected_chunk_id": "su:442413:accepted:442648",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-016",
+      "query": "How can I copy files from and send files to a remote Linux machine on my Macbook Pro on a SSH connection?\nUsing my PC I just used Tunnelier, it took care of all the dirty work for me. Now that I have got a MacBook Pro (for design purposes) I am at a loss of how to send my files to the Linux server. Any help would be appreciated.",
+      "expected_chunk_id": "su:349533:accepted:349538",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-017",
+      "query": "Snow Leopard starts launchd for non-existent user\nLately my OS X 10.6.6 system exhibited some weird behaviours. I started snooping around and noticed that launchctl lists an entry for a non-existent user: Does anyone know what this means?",
+      "expected_chunk_id": "su:234777:accepted:234782",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-018",
+      "query": "mac: change icon of app launched with arguments?\nI launched firefox from the Terminal with some command line arguments. It appears in the doc and now I want to change the icon from the firefox icon to something else and keep it in the dock. How do I do that?",
+      "expected_chunk_id": "su:593377:accepted:594573",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-019",
+      "query": "Teamviewer autostart on Mac OS\nIs there any way to make TeamViewer to start upon boot?",
+      "expected_chunk_id": "su:207023:accepted:207033",
+      "notes": "Accepted answer should be retrievable"
+    },
+    {
+      "id": "retrieval-smoke-020",
+      "query": "Free Microsoft Project Viewer for Mac\nDoes anyone have a freeware MS Project Viewer for Mac?",
+      "expected_chunk_id": "su:210074:accepted:210740",
+      "notes": "Accepted answer should be retrievable"
+    }
+  ]
+}
