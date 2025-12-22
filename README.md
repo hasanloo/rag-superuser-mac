@@ -1,19 +1,39 @@
 # rag-superuser-macos
 
-A learning-first, eval-first (TDD-style) build of a Retrieval-Augmented Generation (RAG) helpdesk system.
+## Project Overview
 
-We use **Super User (Stack Exchange) data dump** as a public knowledge base and scope the assistant to **macOS troubleshooting**. The system is designed to answer only from retrieved evidence (accepted answers), with citations, and to fail safely.
+This repository is a reference implementation of a retrieval-augmented macOS helpdesk assistant,
+built using Super User data.
 
-## Goals
+The system is designed as an AI *system*, not just a prompt:
+- Retrieval is evaluated independently
+- The system can answer, abstain, or ask clarifying questions
+- All answers must be grounded in retrieved sources
+- Citations are enforced and validated post-generation
 
-- Build an end-to-end RAG system using solid AI Engineering principles:
-  - retrieval != context construction
-  - authority ordering
-  - abstain when evidence is missing
-  - ask at most one clarifying question on ambiguity
-  - eval-first to prevent silent regressions
-- Keep everything transparent and debuggable (plain Python, no orchestration frameworks).
-- Maintain a Git repo that documents the entire process step-by-step.
+The goal is correctness, faithfulness, and controllable behavior — not maximum answer rate.
+
+
+## System Architecture
+
+```mermaid
+User Query
+  ↓
+Domain Classification
+  ↓
+Retrieval (FAISS + embeddings)
+  ↓
+Decision Engine
+  ├─ abstain (out of domain / low confidence)
+  ├─ clarify (vague or ambiguous query)
+  └─ answer
+        ↓
+     Answer Generation (LLM)
+        ↓
+     Citation Validation
+        ├─ pass → answer with clickable sources
+        └─ fail → abstain
+```
 
 ## Dataset
 
@@ -160,7 +180,7 @@ data/reports/retrieval_report.json
 
 ### Run abstain evaluation
 ```bash
-python -m scripts.eval.run_abstain_eval --k 5 --threshold 0.30
+python3 -m scripts.eval.run_abstain_eval --k 5 --threshold 0.30
 ```
 
 This produces a report at:
@@ -171,28 +191,31 @@ Note: abstention is currently evaluated using retrieval confidence (top cosine s
 
 ### Run clarify evaluation
 ```bash
-python -m scripts.eval.run_clarify_eval
+python3 -m scripts.eval.run_clarify_eval
 ```
 This produces a report at:
 ```
 data/reports/clarify_report.json
 ```
 
-## System design (v1 contract)
+### Run generation query
+```bash
+python3 -m scripts.run_query --q "Terminal on my MacBook says command not found for everything after changing PATH"
+```
+```bash
+python3 -m scripts.run_query --q "How can I diagnose a slow mac?"
+```
 
-- Knowledge base: accepted answers from macOS-tagged Super User questions.
-- Retrieval: embedding-based similarity search (FAISS).
-- Context construction: authority-first ordering (accepted answers only).
-- Safety:
-  - abstain if top similarity < threshold
-  - abstain if no accepted answer in top-k
-  - ask at most 1 clarifying question if retrieved results disagree (solution signatures diverge)
-- Answer format: must include citations (chunk IDs / URLs).
 
-## TODO (next steps)
+## Known Limitations / TODO
 
-1) Add generation step (answer with citations) + post-processing validation
-2) Add answer-level eval (faithfulness / abstention correctness)
+1) Add answer-level eval (faithfulness / abstention correctness)
+   - Add an eval that checks whether every factual sentence in an answer
+     is supported by a valid citation.
+   - This will be added after README stabilization.
+2) Multi-turn clarification loop
+   - Clarifying answers are not yet fed back into retrieval.
+   - This is intentionally out of scope for the first iteration.
 3) Optional: add incremental indexing and rerankers
 4) Improve retrieval eval realism:
    - add a second retrieval eval set with non-thread-paired queries

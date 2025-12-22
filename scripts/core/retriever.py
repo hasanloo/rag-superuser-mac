@@ -23,6 +23,7 @@ class RetrievedChunk:
     answer_id: Optional[int] = None
     tags: List[str] = None  # type: ignore
     source_url: str = ""
+    display_text: str = ""
 
 
 @dataclass
@@ -120,6 +121,7 @@ class Retriever:
                     answer_id=chunk.get("answer_id"),
                     tags=chunk.get("tags") or [],
                     source_url=chunk.get("source_url") or "",
+                    display_text=chunk.get("display_text", ""),
                 )
             )
 
