@@ -136,6 +136,29 @@ python3 -m scripts.index.build_faiss_index
 python3 -m scripts.eval.run_retrieval_smoke --k 5
 ```
 
+### Run full retrieval evaluation (200-case set)
+```bash
+python3 -m scripts.eval.run_retrieval_eval --k1 5 --k2 10
+```
+This produces a report at:
+```
+data/reports/retrieval_report.json
+```
+
+> ⚠️ Note on retrieval evaluation realism  
+>  
+> The current retrieval evaluation uses queries derived directly from Super User question text
+> (title + cleaned body) and is therefore intentionally **optimistic**.
+>  
+> At this stage, the goal is to validate:
+> - indexing correctness
+> - embedding + FAISS wiring
+> - chunk alignment and recall plumbing
+>  
+> More realistic, user-style queries (paraphrased, shortened, or manually curated) will be added
+> later once the full RAG pipeline (retrieval → abstention → clarification → generation) is working end-to-end.
+
+
 ## System design (v1 contract)
 
 - Knowledge base: accepted answers from macOS-tagged Super User questions.
@@ -149,14 +172,18 @@ python3 -m scripts.eval.run_retrieval_smoke --k 5
 
 ## TODO (next steps)
 
-1) Add a full retrieval eval runner (runs `data/eval/retrieval.json`, not just smoke)
-2) Add abstain eval runner (out-of-domain + holdout)
-3) Add disagreement detection + clarify behavior:
+1) Add abstain eval runner (out-of-domain + holdout)
+2) Add disagreement detection + clarify behavior:
    - implement “solution signatures”
    - ask one clarifying question when needed
-4) Add generation step (answer with citations) + post-processing validation
-5) Add answer-level eval (faithfulness / abstention correctness)
-6) Optional: add incremental indexing and rerankers
+3) Add generation step (answer with citations) + post-processing validation
+4) Add answer-level eval (faithfulness / abstention correctness)
+5) Optional: add incremental indexing and rerankers
+6) Improve retrieval eval realism:
+   - add a second retrieval eval set with non-thread-paired queries
+   - paraphrase or shorten queries to reduce corpus leakage
+   - optionally curate ticket-style queries mapped to known chunks
+   - use this set to measure true helpdesk-style generalization
 
 ### Notes
 
