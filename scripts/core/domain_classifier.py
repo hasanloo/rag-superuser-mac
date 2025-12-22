@@ -28,7 +28,9 @@ class DomainClassifier:
     def __init__(self) -> None:
         # Strong macOS signals
         self.macos_patterns = [
-            r"\bmacos\b", r"\bosx\b", r"\bmac\s?book\b", r"\bimac\b", r"\bmac mini\b",
+            r"\bmacos\b", r"\bosx\b",
+            r"\bmac\b",  # <-- add this (key for your failure)
+            r"\bmacbook\b", r"\bmac\s?book\b", r"\bimac\b", r"\bmac mini\b", r"\bmac pro\b",
             r"\bapple silicon\b", r"\bm1\b", r"\bm2\b", r"\bm3\b",
             r"\bfinder\b", r"\bspotlight\b", r"\btime machine\b", r"\bicloud\b",
             r"\bkeychain\b", r"\bgatekeeper\b", r"\blaunchd\b", r"\blaunchctl\b",
@@ -65,6 +67,12 @@ class DomainClassifier:
         # - Any strong non-macOS signals push out-of-domain unless macOS signals are stronger.
         # - Otherwise, macOS signals push in-domain.
         score = (macos_hits * 1.0) - (non_hits * 1.5)
+
+        # If the query contains "mac" (counts as macos_hit) and no strong non-macOS signals,
+        # treat as in-domain even if it's vague.
+        if macos_hits >= 1 and non_hits == 0:
+            conf = min(1.0, 0.60 + 0.08 * macos_hits)
+            return DomainDecision(label="macos", confidence=conf, signals=signals)
 
         if score >= 1.0:
             # in-domain

@@ -169,6 +169,14 @@ data/reports/abstain_report.json
 ```
 Note: abstention is currently evaluated using retrieval confidence (top cosine score) as a proxy.
 
+### Run clarify evaluation
+```bash
+python -m scripts.eval.run_clarify_eval
+```
+This produces a report at:
+```
+data/reports/clarify_report.json
+```
 
 ## System design (v1 contract)
 
@@ -183,18 +191,20 @@ Note: abstention is currently evaluated using retrieval confidence (top cosine s
 
 ## TODO (next steps)
 
-1) Add disagreement detection + clarify behavior:
-   - implement “solution signatures”
-   - ask one clarifying question when needed
-2) Add generation step (answer with citations) + post-processing validation
-3) Add answer-level eval (faithfulness / abstention correctness)
-4) Optional: add incremental indexing and rerankers
-5) Improve retrieval eval realism:
+1) Add generation step (answer with citations) + post-processing validation
+2) Add answer-level eval (faithfulness / abstention correctness)
+3) Optional: add incremental indexing and rerankers
+4) Improve retrieval eval realism:
    - add a second retrieval eval set with non-thread-paired queries
    - paraphrase or shorten queries to reduce corpus leakage
    - optionally curate ticket-style queries mapped to known chunks
    - use this set to measure true helpdesk-style generalization
-6) Introduced domain gate before retrieval; later replace rule-based gate with LLM classifier if needed.
+5) Introduced domain gate before retrieval; later replace rule-based gate with LLM classifier if needed.
+6) Clarify eval realism / curation:
+   - Audit `data/eval/clarify.json` for “too answerable” queries (single clear retrieval winner).
+   - Move those to retrieval eval (or change expected_behavior to "answer").
+   - Keep clarify eval focused on genuinely ambiguous / underspecified user tickets (broad symptoms).
+   - Re-run clarify eval to tune disagreement + vague-query heuristics.
 
 ### Notes
 
