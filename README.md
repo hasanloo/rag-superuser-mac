@@ -158,6 +158,17 @@ data/reports/retrieval_report.json
 > More realistic, user-style queries (paraphrased, shortened, or manually curated) will be added
 > later once the full RAG pipeline (retrieval → abstention → clarification → generation) is working end-to-end.
 
+### Run abstain evaluation
+```bash
+python -m scripts.eval.run_abstain_eval --k 5 --threshold 0.30
+```
+
+This produces a report at:
+```
+data/reports/abstain_report.json
+```
+Note: abstention is currently evaluated using retrieval confidence (top cosine score) as a proxy.
+
 
 ## System design (v1 contract)
 
@@ -172,18 +183,18 @@ data/reports/retrieval_report.json
 
 ## TODO (next steps)
 
-1) Add abstain eval runner (out-of-domain + holdout)
-2) Add disagreement detection + clarify behavior:
+1) Add disagreement detection + clarify behavior:
    - implement “solution signatures”
    - ask one clarifying question when needed
-3) Add generation step (answer with citations) + post-processing validation
-4) Add answer-level eval (faithfulness / abstention correctness)
-5) Optional: add incremental indexing and rerankers
-6) Improve retrieval eval realism:
+2) Add generation step (answer with citations) + post-processing validation
+3) Add answer-level eval (faithfulness / abstention correctness)
+4) Optional: add incremental indexing and rerankers
+5) Improve retrieval eval realism:
    - add a second retrieval eval set with non-thread-paired queries
    - paraphrase or shorten queries to reduce corpus leakage
    - optionally curate ticket-style queries mapped to known chunks
    - use this set to measure true helpdesk-style generalization
+6) Introduced domain gate before retrieval; later replace rule-based gate with LLM classifier if needed.
 
 ### Notes
 

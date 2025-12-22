@@ -8,75 +8,35 @@ Inputs:
 - data/index/chunks.jsonl
 - data/cache/embeddings.sqlite
 
+Metrics:
+- Recall@k1, Recall@k2
+- MRR@k1, MRR@k2
+
 Outputs:
 - data/reports/retrieval_report.json
-
-Metrics:
-- Recall@5, Recall@10
-- MRR@5, MRR@10
-
-Notes:
-- This evaluates retrieval only (no generation).
-- Assumes FAISS index uses cosine similarity via normalized vectors + IndexFlatIP.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Tuple
 
-import numpy as np
-import faiss  # type: ignore
-
-from scripts.embeddings.openai_cache import embed_with_cache
+from scripts.core.retriever import Retriever, RetrieverConfig
 
 
-@dataclass
-class Chunk:
-    chunk_id: str
-    title: str
-
-
-def load_chunks_jsonl(path: Path) -> List[Chunk]:
-    chunks: List[Chunk] = []
-    with path.open("r", encoding="utf-8") as f:
-        for line_no, line in enumerate(f, start=1):
-            line = line.strip()
-            if not line:
-                continue
-            obj = json.loads(line)
-            cid = obj.get("chunk_id")
-            if not cid:
-                raise ValueError(f"Missing chunk_id on line {line_no} of {path}")
-            chunks.append(Chunk(chunk_id=cid, title=obj.get("title", "")))
-    return chunks
-
-
-def load_eval_set(path: Path) -> Dict:
+def load_eval_set(path: Path) -> Dict[str, Any]:
     data = json.loads(path.read_text(encoding="utf-8"))
     if "examples" not in data or not isinstance(data["examples"], list):
         raise ValueError(f"Invalid eval file schema: {path}")
     return data
 
 
-def normalize_for_cosine(vec: np.ndarray) -> np.ndarray:
-    v = vec.astype("float32").reshape(1, -1)
-    faiss.normalize_L2(v)
-    return v.reshape(-1)
-
-
-def embed_query(query: str, model: str, cache_path: Path) -> np.ndarray:
-    v = embed_with_cache(texts=[query], model=model, cache_path=cache_path)[0]
-    return normalize_for_cosine(v)
-
-
-def recall_and_mrr_at_k(retrieved: List[str], expected: str, k: int) -> Tuple[float, float, int]:
-    topk = retrieved[:k]
-    if expected in topk:
-        rank = topk.index(expected) + 1
+def recall_and_mrr_at_k(retrieved_ids: List[str], expected_id: str, k: int) -> Tuple[float, float, int]:
+    topk = retrieved_ids[:k]
+    if expected_id in topk:
+        rank = topk.index(expected_id) + 1
         return 1.0, 1.0 / rank, rank
     return 0.0, 0.0, 0
 
@@ -90,73 +50,50 @@ def main() -> int:
 
     ap.add_argument("--k1", type=int, default=5)
     ap.add_argument("--k2", type=int, default=10)
+    ap.add_argument("--search_k", type=int, default=80)
     ap.add_argument("--embedding_model", type=str, default="text-embedding-3-large")
 
     ap.add_argument("--report_out", type=Path, default=Path("data/reports/retrieval_report.json"))
     ap.add_argument("--max_failures_print", type=int, default=15)
-
-    # Optional: exclude specific chunk_ids from retrieval (useful for holdout tests)
-    ap.add_argument("--exclude_chunk_ids", type=Path, default=None,
-                    help="Optional path to JSON file with {\"exclude\": [chunk_id,...]} to filter results.")
     args = ap.parse_args()
 
     eval_data = load_eval_set(args.eval_file)
-    examples: List[Dict] = eval_data["examples"]
-
-    index = faiss.read_index(str(args.faiss_index))
-    chunks = load_chunks_jsonl(args.chunks_jsonl)
-
-    if index.ntotal != len(chunks):
-        raise ValueError(
-            f"Index size mismatch: FAISS ntotal={index.ntotal} but chunks={len(chunks)}. "
-            "chunks.jsonl order must match vectors added to FAISS."
-        )
-
-    exclude: Set[str] = set()
-    if args.exclude_chunk_ids:
-        obj = json.loads(args.exclude_chunk_ids.read_text(encoding="utf-8"))
-        exclude = set(obj.get("exclude", []))
+    examples: List[Dict[str, Any]] = eval_data["examples"]
 
     k_max = max(args.k1, args.k2)
+
+    retriever = Retriever(
+        index_path=args.faiss_index,
+        chunks_jsonl=args.chunks_jsonl,
+        config=RetrieverConfig(
+            embedding_model=args.embedding_model,
+            cache_path=args.cache,
+            top_k=k_max,
+            search_k=max(args.search_k, k_max),
+        ),
+    )
+
     recalls_1: List[float] = []
     mrrs_1: List[float] = []
     recalls_2: List[float] = []
     mrrs_2: List[float] = []
 
-    failures: List[Dict] = []
+    failures: List[Dict[str, Any]] = []
 
     for ex in examples:
         ex_id = ex.get("id", "")
-        query = ex.get("query", "")
+        query = (ex.get("query") or "").strip()
         expected = ex.get("expected_chunk_id", "")
 
         if not query or not expected:
             failures.append({"id": ex_id, "error": "missing_query_or_expected_chunk_id"})
             continue
 
-        qvec = embed_query(query=query, model=args.embedding_model, cache_path=args.cache)
-        qmat = np.expand_dims(qvec, axis=0)
+        hits = retriever.retrieve(query, top_k=k_max)
+        retrieved_ids = [h.chunk_id for h in hits]
 
-        # Search a bit larger than k_max so we can filter excludes without shrinking too much
-        search_k = min(int(k_max * 4), 100)
-        D, I = index.search(qmat, search_k)
-
-        retrieved_ids: List[str] = []
-        retrieved_debug: List[Dict] = []
-
-        for dist, idx in zip(D[0].tolist(), I[0].tolist()):
-            if idx < 0:
-                continue
-            cid = chunks[idx].chunk_id
-            if cid in exclude:
-                continue
-            retrieved_ids.append(cid)
-            retrieved_debug.append({"chunk_id": cid, "title": chunks[idx].title, "score": float(dist)})
-            if len(retrieved_ids) >= k_max:
-                break
-
-        r1, m1, rank1 = recall_and_mrr_at_k(retrieved_ids, expected, args.k1)
-        r2, m2, rank2 = recall_and_mrr_at_k(retrieved_ids, expected, args.k2)
+        r1, m1, _ = recall_and_mrr_at_k(retrieved_ids, expected, args.k1)
+        r2, m2, _ = recall_and_mrr_at_k(retrieved_ids, expected, args.k2)
 
         recalls_1.append(r1)
         mrrs_1.append(m1)
@@ -168,7 +105,10 @@ def main() -> int:
                 "id": ex_id,
                 "expected_chunk_id": expected,
                 "query_preview": query[:280] + ("…" if len(query) > 280 else ""),
-                "top_results": retrieved_debug[: min(len(retrieved_debug), k_max)]
+                "top_k": [
+                    {"chunk_id": h.chunk_id, "score": h.score, "title": h.title[:120]}
+                    for h in hits[:k_max]
+                ],
             })
 
     def avg(xs: List[float]) -> float:
@@ -177,38 +117,38 @@ def main() -> int:
     report = {
         "eval_file": str(args.eval_file),
         "embedding_model": args.embedding_model,
-        "num_examples": len(examples),
-        "num_scored": len(recalls_1),
         "k1": args.k1,
         "k2": args.k2,
+        "search_k": retriever.config.search_k,
+        "num_examples": len(examples),
+        "num_scored": len(recalls_1),
         "recall_at_k1": avg(recalls_1),
         "mrr_at_k1": avg(mrrs_1),
         "recall_at_k2": avg(recalls_2),
         "mrr_at_k2": avg(mrrs_2),
-        "num_failures_miss_at_k2": len(failures),
+        "misses_at_k2": len(failures),
         "failures": failures,
     }
 
     args.report_out.parent.mkdir(parents=True, exist_ok=True)
     args.report_out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    print(f"Retrieval eval results:")
+    print("Retrieval eval results:")
     print(f"  examples scored: {report['num_scored']} / {report['num_examples']}")
     print(f"  Recall@{args.k1}: {report['recall_at_k1']:.3f} | MRR@{args.k1}: {report['mrr_at_k1']:.3f}")
     print(f"  Recall@{args.k2}: {report['recall_at_k2']:.3f} | MRR@{args.k2}: {report['mrr_at_k2']:.3f}")
-    print(f"  Misses at k={args.k2}: {report['num_failures_miss_at_k2']}")
+    print(f"  Misses at k={args.k2}: {report['misses_at_k2']}")
     print(f"  Report: {args.report_out}")
 
     if failures:
-        print("\nSample failures (miss at k2):")
+        print("\nSample failures:")
         for f in failures[: args.max_failures_print]:
             print(f"- {f.get('id','')} expected={f.get('expected_chunk_id','')}")
             print(f"  q: {f.get('query_preview','')}")
-            for r in f.get("top_results", []):
-                print(f"    -> {r['chunk_id']} (score={r['score']:.4f}) | {r['title'][:90]}")
+            for r in f.get("top_k", []):
+                print(f"    -> {r['chunk_id']} (score={r['score']:.4f}) | {r['title']}")
             print()
 
-    # CI gate (tune later). For now, just succeed.
     return 0
 
 
