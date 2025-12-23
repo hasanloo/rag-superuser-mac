@@ -1,0 +1,31 @@
+{
+    "name": "answer",
+    "description": "Queries that should be answerable from the KB with citations.",
+    "examples": [
+        {
+            "id": "answer-001",
+            "expected_behavior": "answer",
+            "query": "How do I reset my PATH on macOS if I broke it and commands are not found?"
+        },
+        {
+            "id": "answer-002",
+            "expected_behavior": "answer",
+            "query": "How can I list all startup items / launch agents on macOS?"
+        },
+        {
+            "id": "answer-003",
+            "expected_behavior": "answer",
+            "query": "How do I disable Gatekeeper for a single app on macOS?"
+        },
+        {
+            "id": "answer-004",
+            "expected_behavior": "answer",
+            "query": "How do I find large files taking up disk space on macOS?"
+        },
+        {
+            "id": "answer-005",
+            "expected_behavior": "answer",
+            "query": "How do I check which process is using a port on macOS?"
+        }
+    ]
+}

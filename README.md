@@ -206,13 +206,20 @@ python3 -m scripts.run_query --q "Terminal on my MacBook says command not found 
 python3 -m scripts.run_query --q "How can I diagnose a slow mac?"
 ```
 
+### Run answer evaluation (faithfulness)
+```bash
+python3 -m scripts.eval.run_answer_eval
+```
+This produces a report at:
+```
+data/reports/answer_report.json
+```
+
 
 ## Known Limitations / TODO
 
-1) Add answer-level eval (faithfulness / abstention correctness)
-   - Add an eval that checks whether every factual sentence in an answer
-     is supported by a valid citation.
-   - This will be added after README stabilization.
+1) Add answer-level eval answer quality
+   - Add an eval that checks whether generated answers are of good quality.
 2) Multi-turn clarification loop
    - Clarifying answers are not yet fed back into retrieval.
    - This is intentionally out of scope for the first iteration.
