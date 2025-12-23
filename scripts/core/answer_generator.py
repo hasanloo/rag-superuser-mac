@@ -52,6 +52,7 @@ End with a "Sources:" section listing ONLY the sources you cited as:
 [1] <title> — <url>
 """
 
+PROMPT_VERSION = "answer_gen_v1"
 
 
 @dataclass

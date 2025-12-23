@@ -215,22 +215,32 @@ This produces a report at:
 data/reports/answer_report.json
 ```
 
+### Run answer quality evaluation (LLM-judge)
+```bash
+python3 -m scripts.eval.run_answer_quality_eval
+```
+This produces a report at:
+```
+data/reports/answer_quality_report.json
+```
+(Optional to control cost:)
+```bash
+python3 -m scripts.eval.run_answer_quality_eval --max_examples 10
+```
 
 ## Known Limitations / TODO
 
-1) Add answer-level eval answer quality
-   - Add an eval that checks whether generated answers are of good quality.
-2) Multi-turn clarification loop
+1) Multi-turn clarification loop
    - Clarifying answers are not yet fed back into retrieval.
    - This is intentionally out of scope for the first iteration.
-3) Optional: add incremental indexing and rerankers
-4) Improve retrieval eval realism:
+2) Optional: add incremental indexing and rerankers
+3) Improve retrieval eval realism:
    - add a second retrieval eval set with non-thread-paired queries
    - paraphrase or shorten queries to reduce corpus leakage
    - optionally curate ticket-style queries mapped to known chunks
    - use this set to measure true helpdesk-style generalization
-5) Introduced domain gate before retrieval; later replace rule-based gate with LLM classifier if needed.
-6) Clarify eval realism / curation:
+4) Introduced domain gate before retrieval; later replace rule-based gate with LLM classifier if needed.
+5) Clarify eval realism / curation:
    - Audit `data/eval/clarify.json` for “too answerable” queries (single clear retrieval winner).
    - Move those to retrieval eval (or change expected_behavior to "answer").
    - Keep clarify eval focused on genuinely ambiguous / underspecified user tickets (broad symptoms).
