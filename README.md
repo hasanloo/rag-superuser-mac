@@ -2,8 +2,7 @@
 
 ## Project Overview
 
-This repository is a reference implementation of a retrieval-augmented macOS helpdesk assistant,
-built using Super User data.
+This repository explores how to build a retrieval-augmented macOS helpdesk system end-to-end, from indexing to evaluation, without relying on RAG frameworks and with a deliberate focus on measurable, grounded behavior.
 
 The system is designed as an AI *system*, not just a prompt:
 - Retrieval is evaluated independently
@@ -26,7 +25,9 @@ Retrieval (FAISS + embeddings)
 Decision Engine
   ├─ abstain (out of domain / low confidence)
   ├─ clarify (vague or ambiguous query)
-  └─ answer
+        ↓
+     Clarify Question (LLM)
+  ├─ answer
         ↓
      Answer Generation (LLM)
         ↓
@@ -88,8 +89,8 @@ The system includes a comprehensive evaluation suite to measure different aspect
 | `make eval-retrieval` | Full retrieval (200 cases) | `data/reports/retrieval_report.json` |
 | `make eval-abstain` | Out-of-domain / confidence gates | `data/reports/abstain_report.json` |
 | `make eval-clarify` | Ambiguity / vagueness detection | `data/reports/clarify_report.json` |
-| `make eval-answer` | Faithfulness & citation coverage | `data/reports/answer_report.json` |
-| `make eval-quality` | LLM-judge (helpfulness, accuracy) | `data/reports/answer_quality_report.json` |
+| `make eval-answer` | Citation presence + coverage checks | `data/reports/answer_report.json` |
+| `make eval-quality` | LLM-judge (helpfulness/faithfulness/completeness) | `data/reports/answer_quality_report.json` |
 
 ---
 
