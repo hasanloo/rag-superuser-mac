@@ -15,7 +15,7 @@ The goal is correctness, faithfulness, and controllable behavior — not maximum
 
 ## System Architecture
 
-```mermaid
+```
 User Query
   ↓
 Domain Classification
