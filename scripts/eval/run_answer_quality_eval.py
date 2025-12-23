@@ -83,7 +83,7 @@ def main() -> int:
     ap.add_argument("--abstain_threshold", type=float, default=0.30)
 
     ap.add_argument("--llm_model", type=str, default="gpt-4.1-mini")   # generator
-    ap.add_argument("--judge_model", type=str, default="gemini-2.5-pro") # judge
+    ap.add_argument("--judge_model", type=str, default="gemini-flash-latest") # judge
     ap.add_argument("--report_out", type=Path, default=Path("data/reports/answer_quality_report.json"))
     ap.add_argument("--max_examples", type=int, default=0, help="0 = all")
     args = ap.parse_args()
@@ -155,6 +155,12 @@ def main() -> int:
         # Retrieve again to provide judge sources (v1 alignment)
         hits = retriever.retrieve(query, top_k=args.k)
 
+        retrieval_meta = {
+            "top1_score": hits[0].score if hits else None,
+            "chunk_ids": [h.chunk_id for h in hits],
+            "urls": [h.source_url for h in hits if getattr(h, "source_url", None)],
+        }
+
         auto = {}
         auto["has_body_citation"] = has_body_citation(result.text)
 
@@ -178,6 +184,11 @@ def main() -> int:
             "query": query,
             "action": "answer",
             "debug": result.debug_reason,
+            "retrieval": retrieval_meta,
+            "models": {
+                "generator": args.llm_model,
+                "judge": args.judge_model,
+            },
             "auto_checks": auto,
             "judge": {
                 "helpfulness": jr.helpfulness,
@@ -248,6 +259,33 @@ def main() -> int:
         print("\nGATE WARNING:")
         print(f"  faithfulness_avg_ok: {report['gates']['passes_min_faithfulness_avg']}")
         print(f"  blockers (faithfulness <= {BLOCK_FAITHFULNESS_LE}): {report['gates']['num_blockers']}")
+
+    # Hard gates (v1)
+    MIN_URL_SUBSET_RATE = 1.0
+    MIN_BODY_CITATION_RATE = 1.0
+    ALLOW_CRITICAL_ISSUES = False
+
+    num_with_crit = sum(
+        1 for r in report["results"]
+        if r.get("judge") and (r["judge"].get("critical_issues") or [])
+    )
+
+    report["hard_gates"] = {
+        "min_sources_url_subset_rate": MIN_URL_SUBSET_RATE,
+        "min_body_citation_rate": MIN_BODY_CITATION_RATE,
+        "allow_critical_issues": ALLOW_CRITICAL_ISSUES,
+        "passes_sources_url_subset_rate": report.get("sources_url_subset_rate", 0.0) >= MIN_URL_SUBSET_RATE,
+        "passes_body_citation_rate": report.get("body_citation_rate", 0.0) >= MIN_BODY_CITATION_RATE,
+        "num_examples_with_critical_issues": num_with_crit,
+        "passes_no_critical_issues": (num_with_crit == 0) if not ALLOW_CRITICAL_ISSUES else True,
+    }
+
+    hg = report["hard_gates"]
+    if not (hg["passes_sources_url_subset_rate"] and hg["passes_body_citation_rate"] and hg["passes_no_critical_issues"]):
+        print("\nHARD GATE WARNING:")
+        print(f"  url_subset_rate_ok: {hg['passes_sources_url_subset_rate']}")
+        print(f"  body_citation_rate_ok: {hg['passes_body_citation_rate']}")
+        print(f"  no_critical_issues_ok: {hg['passes_no_critical_issues']} (count={hg['num_examples_with_critical_issues']})")
 
     args.report_out.parent.mkdir(parents=True, exist_ok=True)
     args.report_out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")

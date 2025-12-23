@@ -1,6 +1,6 @@
 {
     "name": "answer",
-    "description": "Queries that should be answerable from the KB with citations.",
+    "description": "Realistic macOS helpdesk-style queries that should be answerable from the KB with citations.",
     "examples": [
         {
             "id": "answer-001",
@@ -26,6 +26,181 @@
             "id": "answer-005",
             "expected_behavior": "answer",
             "query": "How do I check which process is using a port on macOS?"
+        },
+        {
+            "id": "answer-006",
+            "expected_behavior": "answer",
+            "query": "How do I remove the quarantine attribute so a single macOS app can open?"
+        },
+        {
+            "id": "answer-007",
+            "expected_behavior": "answer",
+            "query": "How do I use System Settings 'Open Anyway' to allow one blocked app on macOS?"
+        },
+        {
+            "id": "answer-008",
+            "expected_behavior": "answer",
+            "query": "How do I list LaunchAgents and LaunchDaemons on macOS from the command line?"
+        },
+        {
+            "id": "answer-009",
+            "expected_behavior": "answer",
+            "query": "How do I disable a specific LaunchAgent plist from starting automatically?"
+        },
+        {
+            "id": "answer-010",
+            "expected_behavior": "answer",
+            "query": "How can I find which process is listening on port 3000 on macOS?"
+        },
+        {
+            "id": "answer-011",
+            "expected_behavior": "answer",
+            "query": "How do I flush the DNS cache on macOS?"
+        },
+        {
+            "id": "answer-012",
+            "expected_behavior": "answer",
+            "query": "Safari says it can’t find the server but Wi-Fi is connected—how can I troubleshoot DNS on macOS?"
+        },
+        {
+            "id": "answer-013",
+            "expected_behavior": "answer",
+            "query": "How do I renew a DHCP lease on macOS?"
+        },
+        {
+            "id": "answer-014",
+            "expected_behavior": "answer",
+            "query": "How do I forget and re-add a Wi-Fi network on macOS?"
+        },
+        {
+            "id": "answer-015",
+            "expected_behavior": "answer",
+            "query": "How can I get a captive portal login page to show up on macOS public Wi-Fi?"
+        },
+        {
+            "id": "answer-016",
+            "expected_behavior": "answer",
+            "query": "How do I find large folders on macOS using Terminal (du)?"
+        },
+        {
+            "id": "answer-017",
+            "expected_behavior": "answer",
+            "query": "How do I find large files with Finder search on macOS?"
+        },
+        {
+            "id": "answer-018",
+            "expected_behavior": "answer",
+            "query": "How do I view and delete local Time Machine snapshots on APFS?"
+        },
+        {
+            "id": "answer-019",
+            "expected_behavior": "answer",
+            "query": "How do I list local Time Machine snapshots using tmutil on macOS?"
+        },
+        {
+            "id": "answer-020",
+            "expected_behavior": "answer",
+            "query": "System Data is huge on macOS—how can I safely investigate what’s taking space?"
+        },
+        {
+            "id": "answer-021",
+            "expected_behavior": "answer",
+            "query": "How do I see which apps launch at login on macOS?"
+        },
+        {
+            "id": "answer-022",
+            "expected_behavior": "answer",
+            "query": "How do I check what is consuming CPU on macOS (CLI and Activity Monitor)?"
+        },
+        {
+            "id": "answer-023",
+            "expected_behavior": "answer",
+            "query": "How do I check memory pressure and find memory-hungry processes on macOS?"
+        },
+        {
+            "id": "answer-024",
+            "expected_behavior": "answer",
+            "query": "How do I check disk I/O usage per process on macOS?"
+        },
+        {
+            "id": "answer-025",
+            "expected_behavior": "answer",
+            "query": "How do I boot macOS into Safe Mode and what does it change?"
+        },
+        {
+            "id": "answer-026",
+            "expected_behavior": "answer",
+            "query": "How do I reset zsh config to default if my terminal startup file broke?"
+        },
+        {
+            "id": "answer-027",
+            "expected_behavior": "answer",
+            "query": "zsh says command not found for basic commands—how do I restore a sane PATH?"
+        },
+        {
+            "id": "answer-028",
+            "expected_behavior": "answer",
+            "query": "How do I find which shell startup file is being executed (.zshrc vs .zprofile vs .bash_profile)?"
+        },
+        {
+            "id": "answer-029",
+            "expected_behavior": "answer",
+            "query": "How do I check my current PATH and where a command resolves from on macOS (which/command -v)?"
+        },
+        {
+            "id": "answer-030",
+            "expected_behavior": "answer",
+            "query": "How do I add /usr/local/bin back into PATH on macOS?"
+        },
+        {
+            "id": "answer-031",
+            "expected_behavior": "answer",
+            "query": "How do I find and kill a process by PID on macOS?"
+        },
+        {
+            "id": "answer-032",
+            "expected_behavior": "answer",
+            "query": "How do I see open network connections on macOS (lsof/netstat)?"
+        },
+        {
+            "id": "answer-033",
+            "expected_behavior": "answer",
+            "query": "How do I check what’s using my microphone/camera permissions on macOS?"
+        },
+        {
+            "id": "answer-034",
+            "expected_behavior": "answer",
+            "query": "How do I grant Full Disk Access to Terminal on macOS for a tool that needs it?"
+        },
+        {
+            "id": "answer-035",
+            "expected_behavior": "answer",
+            "query": "How do I locate and read relevant logs for an app crash on macOS (Console/log show)?"
+        },
+        {
+            "id": "answer-036",
+            "expected_behavior": "answer",
+            "query": "Excel/Office crashes repeatedly on macOS—what are common steps to troubleshoot without reinstalling?"
+        },
+        {
+            "id": "answer-037",
+            "expected_behavior": "answer",
+            "query": "How do I check whether a downloaded app is signed/notarized on macOS?"
+        },
+        {
+            "id": "answer-038",
+            "expected_behavior": "answer",
+            "query": "How do I remove a 'damaged and can’t be opened' warning for one app on macOS safely?"
+        },
+        {
+            "id": "answer-039",
+            "expected_behavior": "answer",
+            "query": "How do I list all running services managed by launchd on macOS?"
+        },
+        {
+            "id": "answer-040",
+            "expected_behavior": "answer",
+            "query": "How do I stop an app from auto-starting if it doesn’t show in Login Items on macOS?"
         }
     ]
 }
